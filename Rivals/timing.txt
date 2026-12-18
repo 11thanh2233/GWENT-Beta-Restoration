@@ -1,0 +1,60 @@
+Frost hunt|Wild Hunt Hound,Wild Hunt Rider|Imlerith,Jotunn,Ice Giant
+Nekker feast|Nekker Warrior,Arachas Behemoth,Vran Warrior|Kayran,Ozzrel,Barbegazi
+Moon pack|Siren,Moonlight|Lamia,Alpha Werewolf
+Fog bank|Impenetrable Fog,Ancient Foglet,Woodland Spirit|Drowner,Jotunn
+Imperial spies|Impera Enforcers,Impera Brigade|Menno Coehoorn,Vicovaro Medic
+Viper alchemy|Vicovaro Novice,Vesemir: Mentor|Ointment,Viper Witcher
+Open hands|Alchemist,Cynthia,Mangonel|Spotter,Leo Bonhart
+Soldier ranks|Slave Infantry,Recruit|Sentry,Commander's Horn
+Siege battery|Siege Support,Reinforced Ballista|Siege Master,Battering Ram
+Temerian muster|Blue Stripe Scout,Reaver Hunter,Dandelion|Temerian Infantry,Commander's Horn
+Armor exchange|Redanian Knight-Elect,Redanian Elite|Kaedweni Cavalry,Shani
+Revenant spells|Kaedweni Revenant|Sabrina's Specter,Vandergrift
+Mahakam line|Yarpen Zigrin,Mahakam Defender|Dennis Cranmer,Sheldon Skaggs,Mahakam Guard
+Elf muster|Half-Elf Hunter,Vrihedd Officer|Vrihedd Vanguard,Saesenthessis
+Blade lessons|Vrihedd Dragoon,Hawker Support,Farseer|Elven Swordmaster,Iorveth
+Spell recursion|Elven Mercenary,Ithlinne Aegli|Sage,Geralt: Igni
+Greatsword recovery|An Craite Greatsword,Dimun Light Longship|An Craite Armorsmith,Priestess of Freya
+Clan veterans|Tuirseach Veteran|Tuirseach Hunter,Priestess of Freya
+Queensguard revival|Drummond Warmonger,An Craite Longship|Drummond Queensguard,Priestess of Freya
+Storm axes|Tuirseach Axeman,Torrential Rain|Dimun Warship,An Craite Whaler
+Deathwish brood|D'ao,Archespore,Rotfiend|Griffin,Cyclops,Brewess: Ritual
+Harpy nests|Celaeno Harpy,Arachas Behemoth|Forktail,Kayran
+Grave feast|Fiend,Imperial Manticore|Ghoul,Slyzard,Ozzrel
+Blood moon|Siren,Moonlight,Nekurat|Lamia,Werecat,Jotunn
+Scorpion battery|Mangonel,Alchemist|Rot Tosser,Vrygheff,Hefty Helge
+Pike formation|Standard Bearer,Alba Pikeman|Sentry,Commander's Horn
+Double agents|Impera Enforcers,Infiltrator|Deithwen Arbalest,Nauzicaa Brigade,Menno Coehoorn
+Conceal and reveal|Alchemist,Nilfgaardian Knight|Spotter,Venendal Elite
+Storm mages|Aretuza Adept,Ban Ard Tutor|Witch Hunter,Vandergrift
+Winch workshop|Siege Support,Reinforced Trebuchet|Winch,Siege Tower
+Infantry column|Temerian Infantry,Tridam Infantry|Field Medic,Commander's Horn
+Baron barrage|Siege Support,Reinforced Trebuchet|Battering Ram,Siege Master
+Hidden blades|Hawker Smuggler,Vrihedd Sappers|Toruviel,Crushing Trap
+Moving targets|Dol Blathanna Bowman,Blue Mountain Elite|Dwarven Mercenary,Vrihedd Brigade
+Officer swaps|Vrihedd Officer,Elven Scout|Vrihedd Vanguard,Ele'yas
+Sentry spells|Elven Mercenary,Alzur's Thunder|Sage,Dol Blathanna Sentry
+Cursed raiders|Raging Berserker,Dimun Light Longship|Berserker Marauder,Djenge Frett
+Discard fleet|An Craite Longship,Drummond Warmonger|Priestess of Freya,Sigrdrifa
+Corsair salvo|Dimun Warship,Dimun Light Longship|Dimun Corsair,An Craite Whaler
+Bear pack|Tuirseach Veteran,Tuirseach Bearmaster|Bone Talisman,Olaf
+Coven procession|D'ao,Archespore|Griffin,Brewess: Ritual
+Egg catapult|Celaeno Harpy,Prize-Winning Cow|Cyclops,Kayran
+Carapace rally|Arachas Behemoth,Ruehin|Barbegazi,Triss: Butterflies
+Winter singleton|Wild Hunt Hound,Wild Hunt Rider|Ice Giant,Shupe's Day Off
+Borrowed crowns|Rot Tosser,Infiltrator|Slave Hunter,Muzzle
+Both draw|Alba Spearman,Alchemist|Spotter,Tibor Eggebracht
+School of the Viper|Vicovaro Novice,Swallow|Viper Witcher,Ointment
+Artificers|Fire Scorpion,Alchemist|Magne Division,Triss: Telekinesis
+Nova cadets|Blue Stripe Scout,Reaver Hunter|Ciri: Nova,Temerian Infantry
+Empty armor|Redanian Elite,Redanian Knight|Vincent Meis,Kaedweni Cavalry
+Horn of plenty|Germain Piquant,Blue Stripe Scout|Field Medic,Yennefer
+Single siege|Siege Support,Trebuchet|Siege Master,Battering Ram
+Scorch garden|Dol Blathanna Bomber,Vrihedd Sappers|Scorch,Villentretenmerth
+Trap corridor|Dol Blathanna Bowman,Pit Trap|Dwarven Mercenary,Crushing Trap
+Nova forge|Mahakam Defender,Dennis Cranmer|Ciri: Nova,Mahakam Guard
+Fortune teller|Half-Elf Hunter,Vrihedd Sappers|Shupe's Day Off,Dol Blathanna Archer
+Dash overboard|An Craite Longship,Drummond Warmonger|Priestess of Freya,Ciri: Dash
+Blood in the water|Derran,Tuirseach Axeman|Dimun Warship,Dimun Corsair
+Longship twins|Dimun Light Longship,An Craite Greatsword|Ciri: Nova,Yoana
+Thunder herbalists|Tuirseach Axeman,Heymaey Herbalist|Dimun Warship,An Craite Whaler

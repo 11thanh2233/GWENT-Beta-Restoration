@@ -1,0 +1,14 @@
+*
+!/.gitignore
+!/README.md
+!/Rivals/
+!/Rivals/*.cs
+!/Rivals/*.py
+!/Rivals/Build.ps1
+!/Rivals/hybrids.txt
+!/Rivals/packages.txt
+!/Rivals/timing.txt
+!/LocalServer/
+!/LocalServer/deploy/
+!/LocalServer/deploy/solo_history.py
+!/LocalServer/deploy/solo_shop.py

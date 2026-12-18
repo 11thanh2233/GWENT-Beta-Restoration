@@ -1,0 +1,141 @@
+# Faction, opening package, second package or finisher, deck name
+2 0 3 Whiteout
+2 0 7 Blood on ice
+2 0 4 Frozen fuses
+2 1 4 Nekker nursery
+2 1 5 The clutch
+2 1 6 Bottomless hunger
+2 2 3 Moonlit marsh
+2 2 10 Howling horde
+2 3 7 Red mist
+2 3 4 Spore clouds
+2 4 5 Hatchery
+2 4 6 Boulder hurlers
+2 5 10 Chitin and feathers
+2 9 10 The egg siege
+2 0 scorch Melting point
+2 3 scorch Smoldering bog
+2 1 twins Twin warrens
+2 4 twins Echoing last words
+2 5 feast Festival of wings
+2 10 feast Queen's banquet
+2 2 ward Moonlit refuge
+2 6 ward Grave sentinels
+2 7 storm Crimson tempest
+2 0 storm Northern squall
+2 9 sacrifice Cow trebuchet
+2 1 sacrifice Hungry ghosts
+2 3 mimic Fog mirrors
+2 6 mimic Stolen bones
+4 0 6 Imperial inquisition
+4 0 2 Open secrets
+4 0 3 Embassy guard
+4 1 8 Venom heist
+4 1 6 Double dose
+4 1 11 Field pharmacy
+4 2 4 Signal fires
+4 2 5 Open formation
+4 3 6 Turncoat legion
+4 3 8 Prison levy
+4 4 7 Reloaded scorpions
+4 4 8 Carcass artillery
+4 5 11 Armored pikes
+4 6 9 Dispatch riders
+4 0 mimic Counterfeit letters
+4 8 mimic Royal impostors
+4 5 feast Imperial parade
+4 3 feast Drum major
+4 6 scorch Marked for ashes
+4 4 scorch Burning standards
+4 1 ward Viper reserves
+4 7 ward Hidden assets
+4 2 twins Mirror intelligence
+4 9 twins Equal exchange
+4 8 storm Black sails
+4 11 storm Thunder foundry
+4 0 sacrifice Doomed envoy
+4 6 sacrifice False flag
+8 0 5 Double battery
+8 0 2 Iron ramparts
+8 0 4 Siege in the rain
+8 1 6 Marching medics
+8 1 2 Armored scouts
+8 1 7 Vanguard artillery
+8 2 3 Haunted plate
+8 3 4 Tempest sorcery
+8 3 6 Ghost infantry
+8 3 7 Spectral barrage
+8 4 7 Rain of bolts
+8 5 6 Siege escort
+8 2 5 Steel workshops
+8 6 7 The field hospital
+8 0 scorch Calculated fire
+8 7 scorch Baron of cinders
+8 1 feast Victory march
+8 3 feast Spectral banquet
+8 4 storm Order of thunder
+8 7 storm The thunder line
+8 1 twins Scout academy
+8 0 twins Spare parts
+8 2 ward Shield reserve
+8 5 ward Engineers on leave
+8 4 mimic Arcane exchange
+8 6 mimic Foreign legion
+8 3 sacrifice Restless company
+8 7 sacrifice Baron and the spy
+16 0 2 Tempered blades
+16 0 5 Moving mountains
+16 1 2 Tutors of the glade
+16 1 4 Hidden battalion
+16 1 5 Dancing arrows
+16 1 6 Vanguard carousel
+16 2 6 Traveling school
+16 2 8 Surgical fire
+16 3 4 Trap runes
+16 3 5 Moving lightning
+16 4 5 Ambush crossing
+16 4 7 Arcane tripwire
+16 5 8 Scattered embers
+16 6 7 Spell traders
+16 0 ward Winter stores
+16 4 ward Patient hunters
+16 2 twins Twin swords
+16 6 twins Double swap
+16 3 storm Rain dancers
+16 5 storm Storm shepherds
+16 1 feast Feast of the elves
+16 0 feast Ale hall
+16 7 scorch Spellfire sentries
+16 4 scorch Hidden pyre
+16 2 mimic Mirror school
+16 3 mimic Borrowed runes
+16 5 sacrifice Exile's crossing
+16 1 sacrifice Rebel sympathizers
+32 0 1 Veteran smiths
+32 0 2 Second watch
+32 0 4 Blood brothers
+32 0 6 Salvage crew
+32 1 3 Axemen of the clan
+32 1 5 Skirmisher convoy
+32 2 5 Queen's longships
+32 2 6 Sunken guard
+32 3 6 Rain of iron
+32 3 7 Bear weather
+32 4 6 Berserker fleet
+32 4 7 Wild blood
+32 5 7 Bear smugglers
+32 6 11 Storm corsairs
+32 0 ward Anvil watch
+32 1 ward The old guard
+32 2 feast Queen's table
+32 7 feast Bear festival
+32 4 sacrifice Blood offerings
+32 5 sacrifice Last voyage
+32 3 storm Three storms
+32 9 storm Storm raiders
+32 6 scorch Incendiary fleet
+32 9 scorch Pitch and fire
+32 0 twins Twin smiths
+32 1 twins Clan brothers
+32 5 mimic Plundered spoils
+32 2 mimic Foreign dead

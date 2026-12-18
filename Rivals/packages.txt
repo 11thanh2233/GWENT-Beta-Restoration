@@ -1,0 +1,61 @@
+# faction|strategy|leader|bronze package|silver package|gold package|AI bias
+2|Frost hunt|131101|Biting Frost,Wild Hunt Hound,Wild Hunt Rider,Ice Giant,Wild Hunt Navigator|Nithral,Jotunn,White Frost,Frightener,Parasite|Caranthir Ar-Feiniel,Imlerith,Ge'els|weather
+2|Nekker feast|201743|Nekker,Vran Warrior,Nekker Warrior,Barbegazi,Arachas Behemoth|Monster Nest,Toad Prince,Ozzrel,She-Troll of Vergen,Frightener|Kayran,Ge'els,Renew|consume
+2|Moon pack|201587|Moonlight,Werewolf,Siren,Lamia,Alpha Werewolf|Abaya,Monster Nest,Nekurat,Parasite,Morvudd|Whispess: Tribute,Ge'els,Muzzle|boons
+2|Fog bank|200158|Impenetrable Fog,Ancient Foglet,Foglet,Drowner,Bridge Troll|Abaya,Frightener,Jotunn,Skellige Storm,Parasite|Woodland Spirit,Geralt: Aard,Ge'els|weather
+4|Imperial spies|200162|Emissary,Impera Enforcers,Impera Brigade,Ambassador,Vicovaro Medic|Cantarella,Joachim de Wett,Ceallach Dyffryn,False Ciri,Assire var Anahid|Rainfarn of Attre,Menno Coehoorn,Vilgefortz|spies
+4|Viper alchemy|200164|Viper Witcher,Ointment,Vicovaro Novice,Swallow,Mahakam Ale|Mandrake,Black Blood,Expired Ale,Peter Saar Gwynleve,Assire var Anahid|Vesemir: Mentor,Triss: Telekinesis,Vilgefortz|spells
+4|Open hands|200163|Alchemist,Spotter,Daerlan Soldier,Mangonel,Imperial Golem|Cynthia,Henry var Attre,Albrich,Vanhemar,Cantarella|Vattier de Rideaux,Leo Bonhart,Tibor Eggebracht|reveal
+4|Soldier ranks|200162|Slave Infantry,Sentry,Nauzicaa Sergeant,Recruit,Alba Armored Cavalry|Vreemde,Auckes,Ceallach Dyffryn,Commander's Horn,Marching Orders|Cahir Dyffryn,Vilgefortz,Triss: Butterflies|swarm
+8|Siege battery|200170|Ballista,Siege Master,Siege Support,Reinforced Ballista,Battering Ram|Reinforcements,Foltest's Pride,Prince Stennis,Thaler,Trollololo|John Natalis,Shani,Philippa Eilhart|siege
+8|Temerian muster|200168|Blue Stripe Scout,Blue Stripe Commando,Temerian Infantry,Reaver Scout,Reaver Hunter|Reinforcements,Ves,Prince Stennis,Commander's Horn,Thaler|Vernon Roche,John Natalis,Dandelion|swarm
+8|Armor exchange|200169|Redanian Elite,Kaedweni Cavalry,Redanian Knight,Redanian Knight-Elect,Thunderbolt|Trollololo,Prince Stennis,Reinforcements,Thaler,Margarita of Aretuza|Shani,Keira Metz,Philippa Eilhart|armor
+8|Revenant spells|201595|Kaedweni Revenant,Alzur's Thunder,Tormented Mage,Thunderbolt,Swallow|Sabrina's Specter,Dethmold,Thaler,Botchling,Lubberkin|Vandergrift,Triss: Telekinesis,Keira Metz|spells
+16|Mahakam line|200167|Dwarven Agitator,Mahakam Marauder,Mahakam Guard,Dwarven Skirmisher,Mahakam Defender|Barclay Els,Dennis Cranmer,Yarpen Zigrin,Sheldon Skaggs,Paulie Dahlberg|Xavier Moran,Zoltan Chivay,Saesenthessis|boons
+16|Elf muster|200165|Vrihedd Vanguard,Half-Elf Hunter,Vrihedd Officer,Wardancer,Vrihedd Sappers|Aelirenn,Yaevinn,Toruviel,Malena,Milaen|Iorveth,Isengrim Faoiltiarna,Saesenthessis|swarm
+16|Blade lessons|200165|Elven Swordmaster,Hawker Support,Vrihedd Dragoon,Farseer,Dol Blathanna Archer|Sheldon Skaggs,Yaevinn,Milaen,Toruviel,Malena|Iorveth,Saesenthessis,Triss: Butterflies|hand
+16|Spell recursion|200166|Sage,Alzur's Thunder,Elven Mercenary,Swallow,Stammelford's Tremor|Nature's Gift,Yaevinn,Merigold's Hailstorm,Ida Emean aep Sivney,Mandrake|Ithlinne Aegli,Triss: Telekinesis,Geralt: Igni|spells
+32|Greatsword recovery|200160|An Craite Greatsword,Dimun Light Longship,Priestess of Freya,An Craite Armorsmith,Raging Berserker|Restore,Sigrdrifa,Djenge Frett,Gremist,Udalryk|Wild Boar of the Sea,Coral,Madman Lugos|wounds
+32|Clan veterans|201597|Tuirseach Veteran,Tuirseach Hunter,Tuirseach Bearmaster,Tuirseach Skirmisher,Priestess of Freya|Svanrige Tuirseach,Restore,Sigrdrifa,Draig Bon-Dhu,Udalryk|Hjalmar an Craite,Coral,Madman Lugos|clan
+32|Queensguard revival|200159|Drummond Queensguard,Priestess of Freya,Drummond Warmonger,An Craite Raider,An Craite Longship|Morkvarg,Sigrdrifa,Restore,Draig Bon-Dhu,Svanrige Tuirseach|Cerys an Craite,Ermion,Madman Lugos|grave
+32|Storm axes|200161|Tuirseach Axeman,Torrential Rain,An Craite Whaler,Dimun Warship,Priestess of Freya|Skellige Storm,Gremist,Donar an Hindar,Sigrdrifa,Harald Houndsnout|Birna Bran,Geralt: Aard,Coral|weather
+2|Deathwish brood|201587|D'ao,Griffin,Archespore,Rotfiend,Cyclops|Maerolorn,She-Troll of Vergen,Monster Nest,Parasite,Frightener|Brewess: Ritual,Whispess: Tribute,Weavess: Incantation|consume
+2|Harpy nests|201743|Celaeno Harpy,Forktail,Harpy,Vran Warrior,Arachas Behemoth|Monster Nest,Toad Prince,Morvudd,Frightener,Ozzrel|Kayran,Draug,Whispess: Tribute|swarm
+2|Grave feast|200055|Fiend,Cyclops,Ghoul,Slyzard,Wyvern|Imperial Manticore,Ozzrel,Toad Prince,Golyat,Parasite|Caretaker,Ge'els,Old Speartip: Asleep|grave
+2|Blood moon|200158|Moonlight,Werecat,Siren,Lamia,Drowner|Nekurat,Abaya,Jotunn,Skellige Storm,Parasite|Geralt: Aard,Woodland Spirit,Caranthir Ar-Feiniel|weather
+4|Scorpion battery|200163|Fire Scorpion,Alchemist,Nilfgaardian Knight,Mangonel,Rot Tosser|Vrygheff,Hefty Helge,Cynthia,Henry var Attre,Albrich|Vattier de Rideaux,Leo Bonhart,Vilgefortz|reveal
+4|Pike formation|200164|Alba Pikeman,Standard Bearer,Sentry,Slave Infantry,Recruit|Vreemde,Marching Orders,Commander's Horn,Peter Saar Gwynleve,Auckes|Cahir Dyffryn,Vilgefortz,Triss: Butterflies|swarm
+4|Double agents|200162|Infiltrator,Deithwen Arbalest,Assassin,Nauzicaa Brigade,Impera Enforcers|Ceallach Dyffryn,Joachim de Wett,False Ciri,Cantarella,Treason|Menno Coehoorn,Rainfarn of Attre,Letho of Gulet|spies
+4|Conceal and reveal|200163|Alchemist,Venendal Elite,Master of Disguise,Spotter,Nilfgaardian Knight|Cynthia,Henry var Attre,Sweers,Vanhemar,Albrich|Leo Bonhart,Vattier de Rideaux,Tibor Eggebracht|reveal
+8|Storm mages|200169|Aretuza Adept,Torrential Rain,Ban Ard Tutor,Impenetrable Fog,Witch Hunter|Dethmold,Sabrina Glevissig,Skellige Storm,Thaler,Margarita of Aretuza|Vandergrift,Philippa Eilhart,Keira Metz|weather
+8|Winch workshop|200170|Reinforced Trebuchet,Winch,Siege Tower,Siege Support,Trebuchet|Reinforcements,Foltest's Pride,Ronvid the Incessant,Trollololo,Prince Stennis|John Natalis,Shani,Dandelion|siege
+8|Infantry column|200168|Temerian Infantry,Field Medic,Tridam Infantry,Temerian Drummer,Blue Stripe Scout|Commander's Horn,Ves,Reinforcements,Prince Stennis,Thaler|Dandelion,Priscilla,Vernon Roche|swarm
+8|Baron barrage|200169|Reinforced Trebuchet,Battering Ram,Siege Master,Siege Support,Alzur's Thunder|Reinforcements,Foltest's Pride,Dethmold,Ronvid the Incessant,Margarita of Aretuza|Bloody Baron,Philippa Eilhart,John Natalis|siege
+16|Hidden blades|201589|Vrihedd Sappers,Dol Blathanna Bomber,Hawker Smuggler,Crushing Trap,Dol Blathanna Archer|Toruviel,Morenn,Malena,Pit Trap,Milaen|Isengrim Faoiltiarna,Morenn: Forest Child,Iorveth: Meditation|ambush
+16|Moving targets|200167|Dol Blathanna Bowman,Dwarven Mercenary,Blue Mountain Elite,Vrihedd Brigade,Dol Blathanna Archer|Ciaran aep Easnillen,Sheldon Skaggs,Barclay Els,Milaen,Nivellen|Zoltan Chivay,Iorveth: Meditation,Geralt: Aard|movement
+16|Officer swaps|200165|Vrihedd Officer,Wardancer,Elven Scout,Vrihedd Vanguard,Half-Elf Hunter|Ele'yas,Aelirenn,Yaevinn,Toruviel,Malena|Saskia,Iorveth,Isengrim Faoiltiarna|hand
+16|Sentry spells|200166|Dol Blathanna Sentry,Elven Mercenary,Alzur's Thunder,Stammelford's Tremor,Sage|Nature's Gift,Yaevinn,Scorch,Merigold's Hailstorm,Ida Emean aep Sivney|Ithlinne Aegli,Isengrim: Outlaw,Triss: Telekinesis|spells
+32|Cursed raiders|200161|Raging Berserker,Dimun Light Longship,Berserker Marauder,Heymaey Spearmaiden,An Craite Greatsword|Djenge Frett,Harald Houndsnout,Skjall,Gremist,Yoana|Wild Boar of the Sea,Hym,Ulfhedinn|wounds
+32|Discard fleet|200159|An Craite Longship,An Craite Raider,Drummond Warmonger,Tuirseach Skirmisher,Priestess of Freya|Morkvarg,Svanrige Tuirseach,Sigrdrifa,Restore,Draig Bon-Dhu|Ermion,Madman Lugos,Cerys: Fearless|grave
+32|Corsair salvo|200161|Dimun Warship,Dimun Corsair,Dimun Light Longship,Heymaey Spearmaiden,An Craite Whaler|Derran,Holger Blackhand,Blueboy Lugos,Gremist,Restore|Vabjorn,Ulfhedinn,Coral|damage
+32|Bear pack|201597|Tuirseach Bearmaster,Savage Bear,Tuirseach Veteran,Bone Talisman,Tuirseach Hunter|Sigrdrifa,Draig Bon-Dhu,Restore,Gremist,Ornamental Sword|Olaf,Coral,Madman Lugos|clan
+2|Coven procession|201587|D'ao,Archespore,Cyclops,Griffin,Rotfiend|Whispess,Brewess,Weavess,Parasite,Monster Nest|Weavess: Incantation,Brewess: Ritual,Whispess: Tribute|coven
+2|Egg catapult|201743|Celaeno Harpy,Cyclops,Harpy,Wyvern,Griffin|Prize-Winning Cow,Germain Piquant,Olgierd von Everec,Monster Nest,Toad Prince|Kayran,Triss: Butterflies,Yennefer|consume
+2|Carapace rally|201743|Arachas Drone,Arachas Behemoth,Vran Warrior,Barbegazi,Nekker|Ruehin,Monster Nest,Commander's Horn,Parasite,Abaya|Yennefer,Triss: Butterflies,Kayran|swarm
+2|Winter singleton|131101|Wild Hunt Warrior,Wild Hunt Hound,Biting Frost,Ice Giant,Wild Hunt Rider|White Frost,Nithral,Jotunn,Parasite,Frightener|Shupe's Day Off,Caranthir Ar-Feiniel,Imlerith|singleton
+4|Borrowed crowns|201580|Slave Hunter,Rot Tosser,Alba Armored Cavalry,Assassin,Infiltrator|Garrison,Dudu,The Guardian,Cantarella,Treason|Muzzle,Avallac'h: Sage,Hanmarvyn's Dream|theft
+4|Both draw|200164|Alba Spearman,Imperial Golem,Alchemist,Daerlan Soldier,Spotter|Albrich,Stregobor,Cantarella,Henry var Attre,Cynthia|Avallac'h,Tibor Eggebracht,Vilgefortz|draw
+4|School of the Viper|200164|Viper Witcher,Ointment,Vicovaro Novice,Mardroeme,Swallow|Eskel,Lambert,Vesemir,Mandrake,Black Blood|Trial of the Grasses,Vesemir: Mentor,Geralt: Igni|witchers
+4|Artificers|200163|Magne Division,Thunderbolt,Fire Scorpion,Alchemist,Dimeritium Shackles|Hefty Helge,Vrygheff,Henry var Attre,Cynthia,Treason|Triss: Telekinesis,Leo Bonhart,Vattier de Rideaux|items
+8|Nova cadets|200168|Blue Stripe Scout,Blue Stripe Commando,Temerian Infantry,Reaver Hunter,Reaver Scout|Reinforcements,Ves,Prince Stennis,Commander's Horn,Thaler|Ciri: Nova,Vernon Roche,John Natalis|nova
+8|Empty armor|200169|Redanian Elite,Kaedweni Cavalry,Redanian Knight,Thunderbolt,Tridam Infantry|Vincent Meis,Trollololo,Prince Stennis,Reinforcements,Thaler|Seltkirk of Gulet,Shani,Keira Metz|armor
+8|Horn of plenty|200168|Temerian Infantry,Blue Stripe Scout,Blue Stripe Commando,Field Medic,Temerian Drummer|Germain Piquant,Commander's Horn,Ves,Reinforcements,Prince Stennis|Yennefer,Triss: Butterflies,Priscilla|swarm
+8|Single siege|200169|Reinforced Ballista,Siege Master,Siege Support,Trebuchet,Battering Ram|Reinforcements,Foltest's Pride,Prince Stennis,Thaler,Ronvid the Incessant|Shupe's Day Off,John Natalis,Philippa Eilhart|singleton
+16|Scorch garden|200166|Dol Blathanna Bomber,Dol Blathanna Archer,Panther,Vrihedd Sappers,Pyrotechnician|Scorch,Myrgtabrakke,Merigold's Hailstorm,Milaen,Nature's Gift|Villentretenmerth,Yennefer: Conjurer,Geralt: Igni|scorch
+16|Trap corridor|201589|Dol Blathanna Bowman,Vrihedd Brigade,Dwarven Mercenary,Crushing Trap,Dol Blathanna Bomber|Pit Trap,Ciaran aep Easnillen,Nivellen,Milaen,Morenn|Geralt: Aard,Iorveth: Meditation,Zoltan Chivay|movement
+16|Nova forge|200167|Dwarven Agitator,Mahakam Defender,Mahakam Guard,Mahakam Marauder,Dwarven Skirmisher|Dennis Cranmer,Barclay Els,Yarpen Zigrin,Mahakam Horn,Paulie Dahlberg|Ciri: Nova,Xavier Moran,Zoltan Chivay|nova
+16|Fortune teller|201589|Half-Elf Hunter,Vrihedd Sappers,Dol Blathanna Archer,Elven Mercenary,Alzur's Thunder|Nature's Gift,Yaevinn,Dorregaray of Vole,Garrison,Morana Runestone|Shupe's Day Off,Uma's Curse,Aguara: True Form|singleton
+32|Dash overboard|200159|An Craite Longship,Drummond Warmonger,An Craite Raider,Tuirseach Skirmisher,Priestess of Freya|Svanrige Tuirseach,Johnny,Morkvarg,Sigrdrifa,Restore|Ciri: Dash,Ermion,Cerys: Fearless|draw
+32|Blood in the water|200161|Dimun Warship,Tuirseach Axeman,An Craite Whaler,An Craite Marauder,Dimun Corsair|Derran,Blueboy Lugos,Holger Blackhand,Myrgtabrakke,Skellige Storm|Ulfhedinn,Vabjorn,Wild Boar of the Sea|damage
+32|Longship twins|200160|Dimun Light Longship,An Craite Greatsword,Heymaey Spearmaiden,An Craite Armorsmith,Raging Berserker|Yoana,Restore,Sigrdrifa,Djenge Frett,Champion of Hov|Ciri: Nova,Wild Boar of the Sea,Coral|nova
+32|Thunder herbalists|200161|Heymaey Herbalist,Torrential Rain,Tuirseach Axeman,An Craite Whaler,Dimun Warship|Skellige Storm,Gremist,Derran,Blueboy Lugos,Harald Houndsnout|Ragh Nar Roog,Birna Bran,Ulfhedinn|weather
