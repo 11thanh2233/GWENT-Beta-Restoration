@@ -15,7 +15,7 @@ def install(src,game,manifest_path=None):
         if len(keys)!=1:raise ValueError('Expected one Gwent.exe inside the ZIP')
         prefix=keys[0]
     try:
-        for name,digest in wanted.items():
+        for i,(name,digest) in enumerate(wanted.items(),1):
             path=game/name
             if not path.resolve().is_relative_to(game.resolve()):raise ValueError(name)
             if archive:
@@ -31,6 +31,8 @@ def install(src,game,manifest_path=None):
                         h.update(block)
                         output.write(block)
                 if h.hexdigest()!=digest:raise ValueError('Wrong build or changed file - '+name)
+            if i%10==0 or i==len(wanted):
+                print(f"Verifying game files  {i} / {len(wanted)}    {i*100//len(wanted)}%",flush=True)
     finally:
         if archive:archive.close()
 

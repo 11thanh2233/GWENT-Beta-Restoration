@@ -4,11 +4,11 @@
 
 | Device | Download | Requirements |
 | --- | --- | --- |
-| Windows 10 or 11 x64 | [Setup.exe](https://github.com/11thanh2233/GWENT-Beta-Restoration/releases/download/v4.8.0-beta/Setup.exe) | .NET Framework 4.8 and [Microsoft Visual C++ x64 runtime](https://aka.ms/vs/17/release/vc_redist.x64.exe) |
-| Linux x86-64, experimental | [Setup-Linux.pyz](https://github.com/11thanh2233/GWENT-Beta-Restoration/releases/download/v4.8.0-beta/Setup-Linux.pyz) | Python 3.10+ for installation, Wine and a compatible server for play |
+| Windows 10 or 11 x64 | [Setup.exe](https://github.com/11thanh2233/GWENT-Beta-Restoration/releases/download/v4.9.0-beta/Setup.exe) | .NET Framework 4.8 and [Microsoft Visual C++ x64 runtime](https://aka.ms/vs/17/release/vc_redist.x64.exe) |
+| Linux x86-64, experimental | [Setup-Linux.pyz](https://github.com/11thanh2233/GWENT-Beta-Restoration/releases/download/v4.9.0-beta/Setup-Linux.pyz) | Python 3.10+ for installation, Wine and a compatible server for play |
 | macOS, ARM, mobile or consoles | No build | The client uses Windows x64 binaries |
 
-[Release notes](https://github.com/11thanh2233/GWENT-Beta-Restoration/releases/tag/v4.8.0-beta) | [SHA-256 checksums](https://github.com/11thanh2233/GWENT-Beta-Restoration/releases/download/v4.8.0-beta/SHA256SUMS.txt)
+[Release notes](https://github.com/11thanh2233/GWENT-Beta-Restoration/releases/tag/v4.9.0-beta) | [SHA-256 checksums](https://github.com/11thanh2233/GWENT-Beta-Restoration/releases/download/v4.9.0-beta/SHA256SUMS.txt)
 
 ## Before you start
 
@@ -25,12 +25,14 @@ The installers are unsigned. Compare the linked checksums with `Get-FileHash .\S
 
 ## Windows
 
-1. Close the game, launcher and other local servers. Run **Setup.exe**. On Windows handhelds use desktop mode and a touch keyboard.
-2. Select **Download game** and confirm the source, or use **Browse** to choose a ZIP or Gwent.exe and press **Continue**.
-3. Choose a writable parent folder such as `D:\Games`. Setup creates **GWENT Beta** inside it. To resume after cancellation, choose **Download game** and the same folder.
-4. Enter a display name and select **Save name**. Use 1–16 characters starting with a letter or digit. Spaces, periods, underscores and hyphens are allowed. The internal login stays **Solo**.
-5. If prompted, select the **Nginx\conf** folder of your existing compatible isolated server environment. Cancel if you do not have one. The installer only checks filenames and cannot establish trust.
-6. Review the launch prompt. If you proceed, press **Play** in the launcher. Keep it open while playing and close it after exiting the game.
+![Windows installer showing the castle artwork and welcome screen](Installer/Welcome.png)
+
+1. Close the game, launcher and other local servers. Run **Setup.exe** and select **Next**.
+2. Choose **Download game from Internet Archive** or **Use a local ZIP or Gwent.exe**. For a local import, select **Browse** and choose your original files.
+3. Select a parent folder such as `D:\Games`. Review the destination and select **Install**. Setup creates **GWENT Beta** there. For interrupted downloads, repeat these steps using the same folder.
+4. After verification, enter your display name and select **Save name**. Use 1–16 characters starting with a letter or digit. Spaces, periods, underscores and hyphens are allowed. The internal login stays **Solo**.
+5. Choose whether to create a desktop shortcut or launch GWENT Beta, then select **Finish**. Both choices are optional.
+6. When launching, select the **Nginx\conf** folder of your existing compatible isolated server if prompted. Cancel if you do not have one. Setup checks filenames and cannot establish trust. Review the launch prompt before continuing. Keep the launcher open during play and close it after exiting the game.
 
 Next time open **GWENT Beta\GWENT Beta.exe** and choose **Save and play**. You can also rename the player here.
 
@@ -66,6 +68,15 @@ Back up **UserData** and **LocalServer\deploy\data** first. Close the game and l
 - **Singleplayer** includes Practice, Winter Hunt, War Stories and Trials. Win either opening battle to continue.
 - **Multiplayer** uses AI for Casual, Ranked, Friend Match and Arena. The leaderboard and conversations are simulated. Daily progress resets at midnight UTC.
 - **Rewards** includes monthly Elite tiers for first place and the top 10, 100, 500 and 1,000. Complete at least one Ranked match that month.
+
+## Credits
+
+- [Somnia41205 and contributors](https://github.com/Somnia41205/Unofficial-Gwent-Beta-0.9.24.3.432-Private-Server) created the base restoration mod, launchers and server.
+- [Lava Gang](https://github.com/LavaGang/MelonLoader) created MelonLoader. [Comet](https://github.com/kevin-wijnen/comet) provides the compatibility service used by the launchers.
+- [Python](https://www.python.org/), [websockets](https://github.com/python-websockets/websockets), [SQLite](https://sqlite.org/) and [nginx](https://nginx.org/) power the local server. [Wine](https://www.winehq.org/) provides Linux compatibility.
+- CD PROJEKT RED created GWENT. The original client includes Unity, Audiokinetic Wwise, GOG Galaxy, BugSplat, Newtonsoft.Json and XInput components. This community project is independent.
+
+See [all credits and component licenses](Installer/NOTICE.md) or select **Credits** in the Windows wizard.
 
 ## Developer build
 

@@ -9,11 +9,12 @@ using System.Linq;
 
 partial class Setup {
     const string Help="Local play needs a compatible, already configured connection bridge. Setup does not install a trusted certificate, DNS changes or a Windows service.";
-    static void Run(string root,string module,string args){
+    static void Run(string root,string module,string args,Setup ui=null){
         var p=new ProcessStartInfo(Path.Combine(root,@"Runtime\python.exe"),
             "-B -X utf8 LocalServer/deploy/"+module+".py "+args){
-            WorkingDirectory=root,UseShellExecute=false,CreateNoWindow=true,RedirectStandardError=true};
+            WorkingDirectory=root,UseShellExecute=false,CreateNoWindow=true,RedirectStandardOutput=ui!=null,RedirectStandardError=true};
         using(var proc=Process.Start(p)){
+            if(ui!=null){string line;while((line=proc.StandardOutput.ReadLine())!=null)ui.Report(line);}
             string error=proc.StandardError.ReadToEnd();
             proc.WaitForExit();
             if(proc.ExitCode!=0)throw new Exception(error.Trim().Split('\n').LastOrDefault()??"Local setup failed");
@@ -42,23 +43,24 @@ partial class Setup {
                 var start=new ProcessStartInfo(Path.Combine(stage,@"Runtime\python.exe"),"-B -X utf8 LocalServer/deploy/download.py"){
                     WorkingDirectory=stage,UseShellExecute=false,CreateNoWindow=true,RedirectStandardOutput=true,RedirectStandardError=true};
                 using(var proc=Process.Start(start)){
-                    ui.Invoke(new Action(delegate{ui.cancelFile=Path.Combine(stage,"cancel");ui.download.Text="Cancel";ui.download.Enabled=true;}));
+                    ui.Invoke(new Action(delegate{ui.cancelFile=Path.Combine(stage,"cancel");ui.cancel.Enabled=true;}));
                     try{
                         string line;
                         while((line=proc.StandardOutput.ReadLine())!=null){
                             string status=line;
-                            ui.BeginInvoke(new Action(delegate{ui.info.Text=status;}));
+                            ui.Report(status);
                         }
                         string error=proc.StandardError.ReadToEnd().Trim();
                         proc.WaitForExit();
                         if(proc.ExitCode!=0)throw new IOException(error.Split('\n').Last());
                     }finally{
-                        ui.Invoke(new Action(delegate{ui.cancelFile=null;ui.download.Enabled=false;ui.info.Text="Verifying game files and preparing your profile...";}));
+                        ui.Invoke(new Action(delegate{ui.cancelFile=null;ui.cancel.Enabled=false;ui.hint.Text="Checking the original game files...";}));
                     }
                 }
                 src=Path.Combine(Directory.GetParent(folder).FullName,Game+".zip");
             }
-            Run(stage,"import_game","\""+src+"\" "+Game);
+            Run(stage,"import_game","\""+src+"\" "+Game,ui);
+            if(ui!=null)ui.Report("Installing the mod and preparing your Solo profile...");
             string g=Locate(Path.Combine(stage,Game));
             Extract(g);
             Run(stage,"play","prepare");
@@ -79,31 +81,6 @@ partial class Setup {
         }finally{
             if(Directory.Exists(stage))Directory.Delete(stage,true);
         }
-    }
-    void BeginFresh(string src,string folder){
-        download.Enabled=browse.Enabled=next.Enabled=input.Enabled=false;
-        info.Text="Verifying and copying GWENT Beta. Preparing your local profile and starter decks. This may take a few minutes.";
-        var worker=new BackgroundWorker();
-        worker.DoWork+=delegate{Fresh(src,folder,this);};
-        worker.RunWorkerCompleted+=(sender,e)=>{
-            download.Text="Download game";
-            download.Enabled=browse.Enabled=next.Enabled=input.Enabled=true;
-            if(e.Error!=null){
-                info.Text="Installation stopped. Your original files are unchanged.";
-                MessageBox.Show(e.Error.Message,Title);return;
-            }
-            ChooseName(Path.Combine(folder,Game));
-        };
-        worker.RunWorkerAsync();
-    }
-    void ChooseName(string g){
-        game=g;
-        download.Visible=browse.Visible=false;
-        info.Text="Choose your GWENT Beta display name.\nUse 1 to 16 characters, starting with a letter or number. The local account and saves stay unchanged.";
-        string file=Path.Combine(g,Alias);
-        input.MaxLength=16;
-        input.Text=File.Exists(file)?File.ReadAllText(file):"Solo";
-        input.Focus();input.SelectAll();next.Text="Save name";
     }
     static bool Ready(string folder){
         return Path.IsPathRooted(folder) && !folder.StartsWith(@"\\") &&

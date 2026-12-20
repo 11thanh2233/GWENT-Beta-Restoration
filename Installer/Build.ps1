@@ -34,7 +34,9 @@ try {
     if($LASTEXITCODE){throw 'Dependency packaging failed'}
     [IO.Compression.ZipFile]::CreateFromDirectory("$stage/runtime","$stage/runtime.zip")
     $compiler="$env:windir/Microsoft.NET/Framework64/v4.0.30319/csc.exe"
-    & $compiler /nologo /target:winexe /r:System.IO.Compression.dll /r:System.Windows.Forms.dll /r:System.Drawing.dll "/resource:$stage/payload.zip,payload" "/resource:$stage/runtime.zip,runtime" "/out:$stage/Setup.exe" .\Installer\Setup.cs .\Installer\Fresh.cs
+    python -B Installer/art.py $stage
+    if($LASTEXITCODE){throw "Setup artwork failed"}
+    & $compiler /nologo /r:Microsoft.CSharp.dll "/win32icon:$stage/setup.ico" "/resource:$stage/panel.png,panel" "/resource:$repo/Installer/NOTICE.md,credits" /target:winexe /r:System.IO.Compression.dll /r:System.Windows.Forms.dll /r:System.Drawing.dll "/resource:$stage/payload.zip,payload" "/resource:$stage/runtime.zip,runtime" "/out:$stage/Setup.exe" .\Installer\Setup.cs .\Installer\Fresh.cs .\Installer\Wizard.cs
     if($LASTEXITCODE){throw 'Setup build failed'}
     $test=Start-Process "$stage/Setup.exe" -ArgumentList '--self-test' -Wait -PassThru -WindowStyle Hidden
     if($test.ExitCode){throw 'Installer self-test failed'}
