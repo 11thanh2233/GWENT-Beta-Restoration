@@ -143,7 +143,7 @@ public sealed partial class Rivals
     {
         int i=r==null?-1:r.id-1;
         return new RankedLeaderboardRecord{
-            Username=r==null?"Solo":r.name,Score=r==null?me.rating:r.rating,Level=r==null?100:r.level,
+            Username=r==null?displayName:r.name,Score=r==null?me.rating:r.rating,Level=r==null?100:r.level,
             RankId=(ulong)(r==null?me.Rank:r.rank),Position=pos.ToString(),ContinentalPosition=regional.ToString(),
             WinCount=r==null?me.wins:season.wins[i],LostCount=r==null?me.losses:season.losses[i],
             DrawCount=r==null?me.draws:season.draws[i],TitleId=r==null?(ulong?)null:r.title,

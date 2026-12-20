@@ -1,4 +1,4 @@
-﻿param([switch]$TestOnly)
+﻿param([switch]$TestOnly,[string]$InstallRoot)
 $ErrorActionPreference = 'Stop'
 if (!$TestOnly -and (Get-Process Gwent -ErrorAction SilentlyContinue)) {throw 'Close GWENT before rebuilding.'}
 Push-Location (Split-Path $PSScriptRoot)
@@ -11,7 +11,8 @@ if($LASTEXITCODE){throw 'Beta inventory failed'}
 python -B Rivals/tales.py
 if($LASTEXITCODE){throw 'Tales catalog failed'}
 }
-$game=Resolve-Path GWENT-0.9.24.3.432
+if(!$InstallRoot){$InstallRoot=(Get-Location).Path}
+$game=Resolve-Path (Join-Path $InstallRoot 'GWENT-0.9.24.3.432')
 $m="$game/Gwent_Data/Managed"; $l="$game/MelonLoader"
 $csc='C:/Windows/Microsoft.NET/Framework64/v4.0.30319/csc.exe'
 $refs=@("/r:$m/Rewired_Core.dll","/r:$m/Assembly-CSharp.dll","/r:$m/Assembly-CSharp-firstpass.dll","/r:$m/UnityEngine.CoreModule.dll","/r:$m/UnityEngine.dll","/r:$l/MelonLoader.dll","/r:$l/0Harmony.dll","/r:$m/Newtonsoft.Json.dll","/r:$m/Code.RedXML.dll","/r:$m/RedLogger.dll","/r:$m/Code.Plugins.Utils.dll","/r:$m/RedTools.dll","/r:$m/UnityEngine.UI.dll","/r:$m/UnityEngine.UIModule.dll","/r:$m/UnityEngine.ImageConversionModule.dll","/r:$m/UnityEngine.TextRenderingModule.dll","/r:$m/UnityEngine.InputModule.dll","/r:$m/DataAccessProvider.dll")

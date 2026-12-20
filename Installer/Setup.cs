@@ -1,0 +1,150 @@
+﻿using System;
+using System.Diagnostics;
+using System.Drawing;
+using System.IO;
+using System.IO.Compression;
+using System.Reflection;
+using System.Security.Cryptography;
+using System.Text.RegularExpressions;
+using System.Windows.Forms;
+using System.Collections.Generic;
+
+[assembly: AssemblyTitle("GWENT Beta Restoration")]
+[assembly: AssemblyProduct("GWENT Beta Restoration")]
+[assembly: AssemblyVersion("4.6.0.0")]
+
+class Setup : Form {
+    const string Game="GWENT-0.9.24.3.432";
+    const string Title="GWENT Beta Restoration";
+    const string Alias="UserData/Rivals/display-name.txt";
+    const string Client="0F77D0B7AC9D00445A47C2921F6E003F7F0AAAB081A47D2F2706A21C10D5B42F";
+    string game;
+    Label info=new Label{Left=24,Top=75,Width=490,Height=78};
+    TextBox input=new TextBox{Left=24,Top=159,Width=486};
+    Button next=new Button{Left=338,Top=215,Width=172,Height=40,Text="Install mod"};
+    Button browse=new Button{Left=24,Top=215,Width=130,Height=40,Text="Browse..."};
+    static string Hash(string file){
+        using(var sha=SHA256.Create())using(var stream=File.OpenRead(file))
+            return BitConverter.ToString(sha.ComputeHash(stream)).Replace("-","");
+    }
+    static bool Valid(string name){
+        return Regex.IsMatch(name,@"\A[\p{L}\p{Nd}][\p{L}\p{M}\p{Nd} _.-]{0,15}\z");
+    }
+    static string Locate(string path){
+        string g=Path.GetFullPath(path.Trim().Trim('"'));
+        if(File.Exists(g))g=Path.GetDirectoryName(g);
+        if(Directory.Exists(Path.Combine(g,Game)))g=Path.Combine(g,Game);
+        string assembly=Path.Combine(g,"Gwent_Data/Managed/Assembly-CSharp.dll");
+        if(!File.Exists(Path.Combine(g,"Gwent.exe")) || !File.Exists(assembly) || Hash(assembly)!=Client)
+            throw new Exception("Choose your GWENT Beta 0.9.24.3.432 folder. Other client builds are unsupported.");
+        foreach(string f in new[]{"MelonLoader/MelonLoader.dll","version.dll","Mods/GwentBetaRestorationMod.dll"})
+            if(!File.Exists(Path.Combine(g,f)))throw new Exception("Missing "+f+". Install the compatible restoration base first.");
+        return g;
+    }
+    static void Extract(string g){
+        var written=new List<string>();
+        var saved=new Dictionary<string,string>();
+        string backup=Path.Combine(g,"UserData","RestorationBackup",DateTime.Now.ToString("yyyyMMdd-HHmmss-fff"));
+        try{
+            using(var raw=Assembly.GetExecutingAssembly().GetManifestResourceStream("payload"))
+            using(var zip=new ZipArchive(raw,ZipArchiveMode.Read)){
+                foreach(var entry in zip.Entries){
+                    string rel=entry.FullName.Replace('\\','/');
+                    bool helper=rel=="LocalServer/deploy/solo_history.py" || rel=="LocalServer/deploy/solo_shop.py";
+                    string root=helper?Directory.GetParent(g).FullName:g;
+                    string target=Path.GetFullPath(Path.Combine(root,rel));
+                    if(helper){
+                        string server=Path.Combine(root,"LocalServer/deploy/server.py");
+                        if(!File.Exists(server) || !File.Exists(target) || !File.ReadAllText(server).Contains("from solo_history import"))continue;
+                    }
+                    if(!target.StartsWith(root.TrimEnd('\\')+"\\",StringComparison.OrdinalIgnoreCase) ||
+                       !(helper || rel=="Mods/PracticeRivals.dll" || rel.StartsWith("UserData/Rivals/")))
+                        throw new InvalidDataException(rel);
+                    if(File.Exists(target) && rel.EndsWith("/select.txt"))continue;
+                    Directory.CreateDirectory(Path.GetDirectoryName(target));
+                    if(File.Exists(target)){
+                        string old=Path.Combine(backup,rel);
+                        Directory.CreateDirectory(Path.GetDirectoryName(old));
+                        File.Copy(target,old);
+                        saved.Add(target,old);
+                    }
+                    written.Add(target);
+                    using(var src=entry.Open())using(var dst=File.Create(target))src.CopyTo(dst);
+                }
+            }
+        }catch{
+            written.Reverse();
+            foreach(string path in written){
+                if(saved.ContainsKey(path))File.Copy(saved[path],path,true);
+                else if(File.Exists(path))File.Delete(path);
+            }
+            throw;
+        }
+    }
+    Setup(){
+        Text=Title+" 4.6 beta";
+        StartPosition=FormStartPosition.CenterScreen;
+        Font=new Font("Segoe UI",10);
+        ClientSize=new Size(540,280);
+        FormBorderStyle=FormBorderStyle.FixedDialog;MaximizeBox=false;
+        Controls.AddRange(new Control[]{new Label{Text=Title,Left=22,Top=22,Width=500,Height=43,Font=new Font("Segoe UI",18,FontStyle.Bold)},info,input,browse,next});
+        AcceptButton=next;
+        info.Text="Select Gwent.exe. Setup updates the mod and existing Solo helpers.\nRequires build 0.9.24.3.432 and the restoration base. Close the game and launcher first. Existing mod files will be backed up.";
+        browse.Click+=delegate{
+            using(var dlg=new OpenFileDialog{Filter="GWENT Beta|Gwent.exe"}){
+                if(dlg.ShowDialog()==DialogResult.OK)input.Text=Path.GetDirectoryName(dlg.FileName);
+            }
+        };
+        next.Click+=delegate{
+            try{
+                if(game==null){
+                    if(Process.GetProcessesByName("Gwent").Length+Process.GetProcessesByName("GwentBetaLauncher").Length>0)
+                        throw new Exception("Close GWENT and its launcher first.");
+                    var g=Locate(input.Text);
+                    Extract(g);
+                    game=g;
+                    browse.Visible=false;
+                    info.Text="Installed. Choose your GWENT Beta display name.\nUse 1 to 16 characters, starting with a letter or number. The local account and saves stay unchanged.";
+                    string file=Path.Combine(g,Alias);
+                    input.MaxLength=16;
+                    input.Text=File.Exists(file)?File.ReadAllText(file):"Solo";
+                    input.Focus();input.SelectAll();next.Text="Save name";
+                }else{
+                    string name=input.Text.Trim();
+                    if(!Valid(name))throw new Exception("Use letters, numbers, spaces, underscores, periods or hyphens.");
+                    File.WriteAllText(Path.Combine(game,Alias),name);
+                    string play=Path.Combine(Directory.GetParent(game).FullName,"Play Solo.cmd");
+                    if(File.Exists(play)){
+                        if(MessageBox.Show("Start GWENT Beta through your existing Play Solo launcher? It may request administrator access and change network settings.",Title,MessageBoxButtons.YesNo)==DialogResult.Yes)
+                            Process.Start(new ProcessStartInfo(play){WorkingDirectory=Path.GetDirectoryName(play),UseShellExecute=true});
+                    }else MessageBox.Show("Name saved. Start your compatible local Solo server and launcher for the full menus.",Title);
+                    Close();
+                }
+            }catch(Exception e){MessageBox.Show(e.Message,Title,MessageBoxButtons.OK,MessageBoxIcon.Warning);}
+        };
+    }
+    [STAThread] static int Main(string[] args){
+        if(args.Length==1 && args[0]=="--self-test"){
+            string dir=Path.Combine(Path.GetTempPath(),Guid.NewGuid().ToString());
+            string sandbox=dir;
+            dir=Path.Combine(sandbox,Game);
+            try{
+                string deploy=Path.Combine(sandbox,"LocalServer/deploy");
+                Directory.CreateDirectory(deploy);
+                File.WriteAllText(Path.Combine(deploy,"server.py"),"from solo_history import profile");
+                File.WriteAllText(Path.Combine(deploy,"solo_history.py"),"old");
+                Extract(dir);
+                if(!File.ReadAllText(Path.Combine(deploy,"solo_history.py")).Contains("display-name.txt"))return 3;
+                string path=Path.Combine(dir,"UserData/Rivals");
+                File.WriteAllText(Path.Combine(path,"select.txt"),"11");
+                File.WriteAllText(Path.Combine(path,"journal.json"),"saved");
+                Extract(dir);
+                return File.ReadAllText(Path.Combine(path,"journal.json"))=="saved" &&
+                    File.ReadAllText(Path.Combine(path,"select.txt"))=="11" && File.Exists(Path.Combine(path,"tales.json")) &&
+                    File.Exists(Path.Combine(dir,"Mods/PracticeRivals.dll")) && Valid("Player 1") && !Valid("<name>")?0:1;
+            }catch{return 2;}
+            finally{if(Directory.Exists(sandbox))Directory.Delete(sandbox,true);}
+        }
+        Application.EnableVisualStyles();Application.Run(new Setup());return 0;
+    }
+}

@@ -1,4 +1,4 @@
-﻿"""Build the Solo profile from finished matches and the local ranked ladder."""
+"""Build the Solo profile from finished matches and the local ranked ladder."""
 import json
 from pathlib import Path
 import re
@@ -12,14 +12,14 @@ _lock = Lock()
 _scanned = {}
 
 
-def matches(path):
+def matches(path, display_name="Solo"):
     start = faction = opponent = None
     with path.open(encoding='utf-8-sig', errors='replace') as stream:
         for line in stream:
             if 'Applying action [' not in line:
                 continue
             if 'SetupPlayerAction [Player: P1,' in line:
-                start = line[:12] if 'Vanity: Name: Solo, Title:' in line else None
+                start = line[:12] if any(f'Vanity: Name: {name}, Title:' in line for name in ('Solo',display_name)) else None
                 faction = opponent = None
             elif start and 'SetupPlayerAction [Player: P2,' in line:
                 opponent = line.partition('Vanity: Name: ')[2].partition(', Title:')[0]
@@ -66,6 +66,8 @@ def profile(folder=RIVALS, logs=LOGS):
     with _lock:
         archive = folder/'solo-matches.json'
         records = json.loads(archive.read_text(encoding='utf-8')) if archive.exists() else {}
+        name_file = folder/'display-name.txt'
+        display_name = name_file.read_text(encoding='utf-8-sig').strip() if name_file.is_file() else 'Solo'
         scanned = {}
         old_count = len(records)
         for path in sorted(logs.glob('GwentClient-*.log')):
@@ -73,7 +75,7 @@ def profile(folder=RIVALS, logs=LOGS):
                 stamp = path.stat().st_mtime_ns
                 if archive.exists() and _scanned.get((archive,path)) == stamp:
                     continue
-                for key, match in matches(path):
+                for key, match in matches(path,display_name):
                     records.setdefault(key,match)
                 scanned[archive,path] = stamp
             except OSError:

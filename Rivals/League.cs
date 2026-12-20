@@ -51,6 +51,12 @@ public sealed partial class Rivals
             String.Equals(p.gwent_path,game.TrimEnd('\\','/'),StringComparison.OrdinalIgnoreCase);
     }
 
+    static string displayName="Solo";
+    internal static string PlayerName(string value){
+        string name=(value??"").Trim();
+        return System.Text.RegularExpressions.Regex.IsMatch(name,@"^[\p{L}\p{Nd}][\p{L}\p{M}\p{Nd} _.-]{0,15}$")?name:"Solo";
+    }
+    static void PlayerLabel(ref string __result){__result=displayName;}
     static void LocalMenus()
     {
         string file=Path.Combine(Environment.GetEnvironmentVariable("USERPROFILE"),
@@ -92,6 +98,11 @@ public sealed partial class Rivals
         h.Patch(AccessTools.Method(typeof(AIModule_TreeSearch),"DoCardChoicesRequest"),prefix:Hook("Choices"));
         h.Patch(AccessTools.Method(typeof(TauntsManager),"Initialize"),postfix:Hook("VoiceReady"));
         NativeMenus(h);
+        try{
+            string nameFile=Path.Combine(Folder,"display-name.txt");
+            if(File.Exists(nameFile))displayName=PlayerName(File.ReadAllText(nameFile));
+            h.Patch(AccessTools.Method(typeof(ProfileManager),"get_NameToDisplay"),postfix:Hook("PlayerLabel"));
+        }catch(Exception e){MelonLogger.Warning("Profile label: "+e.Message);}
         InstallChapters(h);
         MelonLogger.Msg("Solo matchmaking ready. Casual and Ranked use local AI.");
     }
@@ -158,7 +169,7 @@ public sealed partial class Rivals
     }
 
     static void Notify(string text) {
-        GwentUIManager.Instance.PopupManager.ShowAcceptPopup("Solo",text,false,false,false);
+        GwentUIManager.Instance.PopupManager.ShowAcceptPopup("GWENT Beta",text,false,false,false);
     }
     static void Record(EPlayerId __0,EEndGameReason __1)
     {

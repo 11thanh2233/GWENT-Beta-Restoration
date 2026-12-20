@@ -1,38 +1,44 @@
-# Solo Rivals 4.5.0 beta
+# GWENT Beta Restoration
 
-**An unofficial offline mod for the Windows GWENT beta 0.9.24.3.432.** Includes a simulated ladder with 10,000 opponents, Arena drafts and 218 reworked encounters in Winter Hunt, War Stories and Trials.
+**A Windows mod for GWENT Beta 0.9.24.3.432.** Play offline against a simulated ladder of 10,000 opponents, draft an Arena deck or explore 218 fan-made encounters across Winter Hunt, War Stories and Trials.
 
-## Requirements
+[Download Setup.exe](https://github.com/11thanh2233/GWENT-Beta-Restoration/releases/download/v4.6.0-beta/Setup.exe) | [Release notes](https://github.com/11thanh2233/GWENT-Beta-Restoration/releases/tag/v4.6.0-beta)
 
-- Your own working beta installation with MelonLoader 0.5.7 and the matching game assemblies.
-- Python 3.11 or newer for generating local data.
-- The additional Solo menus require a compatible local restoration server, its launcher and a profile named Solo on 127.0.0.1. The launcher path must match the game directory.
-- This package excludes the game, launcher, certificates, server distribution and profile data. No official or public server support.
+## Before installing
 
-## Player ZIP
+- Supply your own Windows GWENT Beta client, build **0.9.24.3.432**, with MelonLoader 0.5.7 and GwentBetaRestorationMod installed. See the [upstream restoration project](https://github.com/Somnia41205/Unofficial-Gwent-Beta-0.9.24.3.432-Private-Server) for the base launcher and server.
+- Start the base setup successfully first. For the extra menus use a local account named **Solo** on **127.0.0.1**. Ensure the launcher points to the same game folder.
+- The installer contains the mod and generated data. Supply the game, launcher and running local server separately. The upstream base alone may lack the Solo-specific reward and profile integrations.
+- Setup is unsigned. It does not install certificates, change DNS or install a service. A separately installed launcher may make system changes. Review its documentation before running it.
 
-1. Close the client and launcher. Back up Mods/PracticeRivals.dll and UserData/Rivals if present.
-2. Extract the release ZIP beside your GWENT-0.9.24.3.432 folder. The Mods and UserData directories should merge into the game folder. Keep your existing profile and saves.
-3. Open PowerShell in the parent folder and run these commands. They build the local roster and mission data using the installed beta files.
+## Install
+
+1. Close GWENT Beta, the launcher and local server. Back up your profile.
+2. Run **Setup.exe**, browse to **Gwent.exe** and choose **Install mod**.
+3. Choose a display name of 1 to 16 characters and select **Save name**. The underlying Solo login stays unchanged.
+4. If your installation has Play Solo.cmd beside the game folder, you can launch it from Setup. Otherwise start your existing local server and launcher, then press **Play**.
+
+The installer checks the game assembly, installs PracticeRivals.dll and generates no new user account. It includes the roster, campaign catalog, Arena pool and Elite cosmetics. It updates existing Solo Python helpers only on a compatible local installation. Save files, selected opponents and ladder progress are preserved.
+
+To change the name later, edit **UserData/Rivals/display-name.txt** with the game closed. To uninstall, remove **Mods/PracticeRivals.dll** and restore any overwritten files from **UserData/RestorationBackup**. Keep your saves.
+
+## Modes
+
+- **Singleplayer** has Practice, Winter Hunt, War Stories and Trials. Choose a banner and highlight a battle for its objective. Win either opener to unlock the next encounter.
+- **Multiplayer** uses local AI for Casual, Ranked, Friend Match and Arena. The leaderboard and conversations are simulated. Daily progress resets at midnight UTC.
+- **Rewards** includes monthly Elite tiers for first place and the top 10, 100, 500 and 1,000 finishers. Complete at least one Ranked match that month.
+
+## Build Setup.exe
+
+On Windows, install Python 3.11 or newer, Pillow and .NET Framework 4.8. Supply a working development installation containing GWENT-0.9.24.3.432, its generated UserData/Rivals files and LocalServer/deploy/rewards.json. Run from the repository root in PowerShell.
 
 ```powershell
-python -B Rivals/generate.py
-python -B Rivals/inventory_beta.py
-python -B Rivals/tales.py
+python -m pip install Pillow
+python -B Rivals/test_history.py
+python -B Rivals/test_shop.py
+.\Installer\Build.ps1 -InstallRoot 'D:\BetaOffline'
 ```
 
-4. Start the game through your existing Solo launcher. Open Singleplayer for the campaign. With a standard compatible installation, try Practice first.
+The build compiles against local assemblies, runs checks and creates **dist/Setup.exe** from a temporary staging directory. Only named mod files enter the package. Keep game assets, user databases, launcher configurations, keys and logs out of Git.
 
-To uninstall, remove the mod DLL or restore your previous one. Restore the backup of UserData/Rivals if reverting versions.
-
-## Building from source
-
-Copy Rivals beside your game folder. Generate player data as above and run `python -m pip install Pillow` and `python Rivals/elite_art.py` to generate the five cosmetic sets. Building needs the Windows .NET Framework 4 compiler and the compatible server's LocalServer/deploy/rewards.json. With the game closed, run `powershell.exe -NoProfile -File .\Rivals\Build.ps1` from the parent folder. This installs the compiled mod after the checks pass.
-
-The two Python modules in LocalServer/deploy are reference integrations for a compatible server. The server must already call solo_history for profile stats and earned cosmetics, and solo_shop for shop offers, purchases, reward credit and season data. Copying these modules alone does not set up a server.
-
-## Status
-
-Beta release. The campaigns reuse the client's own art at runtime. Encounters and progression are fan adaptations. All 218 mission definitions and unlock combinations were checked with the beta assemblies. Full playthroughs and clean-machine compatibility remain unverified.
-
-Keep saves, logs, login details and databases out of public issues. This fan project is unaffiliated with CD PROJEKT RED.
+This is an unofficial fan project, unaffiliated with CD PROJEKT RED. The campaigns are adaptations. The installer and mod have automated checks, but a full playthrough and clean-machine installation remain unverified.

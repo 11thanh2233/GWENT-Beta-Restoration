@@ -51,4 +51,8 @@ with TemporaryDirectory() as directory:
     (root/'ladder.json').write_text(json.dumps(dict(rating=1430)))
     assert read()==(expected,5,5)
     assert len(json.loads((root/'solo-matches.json').read_text()))==7
+    (root/'display-name.txt').write_text('Test-17')
+    (root/'GwentClient-20261219.1.log').write_text(match('Skellige',player='Test-17'))
+    expected['Skellige']+=1
+    assert read()==(expected,5,5)
 print('Faction results, duplicates, incomplete matches, log rotation, isolation and ranks passed.')

@@ -12,3 +12,8 @@
 !/LocalServer/deploy/
 !/LocalServer/deploy/solo_history.py
 !/LocalServer/deploy/solo_shop.py
+
+!/Installer/
+!/Installer/*.cs
+!/Installer/*.ps1
+!/RELEASE.md

@@ -22,6 +22,9 @@ class Check
         try { Run(); } catch(Exception e) { Console.Error.WriteLine(e); Environment.ExitCode=1; }
     }
     static void Run(){
+        if(Rivals.PlayerName("  Aster-17 ")!="Aster-17" || Rivals.PlayerName("<b>")!="Solo" ||
+            Rivals.PlayerName("01234567890123456")!="Solo" || Rivals.PlayerName("")!="Solo")
+            throw new Exception("Display name");
         var mod=Assembly.LoadFrom(Path.Combine(AppDomain.CurrentDomain.BaseDirectory,"PracticeRivals.dll"));
         foreach(var dep in mod.GetReferencedAssemblies())
             if(dep.Name=="mscorlib" && dep.Version.Major!=2) throw new Exception("Wrong Unity runtime");

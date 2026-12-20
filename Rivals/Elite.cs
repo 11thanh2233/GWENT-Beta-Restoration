@@ -77,7 +77,7 @@ public sealed partial class Rivals
     static void ScorePanel(UIOutcomeScores __instance)
     {
         if(scoreLine==null)return;
-        __instance.Player1Name.text="Solo   "+scoreLine;
+        __instance.Player1Name.text=displayName+"   "+scoreLine;
         __instance.Player1Title.SetRawText(rankLine);
         __instance.Player1Title.gameObject.SetActive(true);
     }
