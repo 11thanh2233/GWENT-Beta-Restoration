@@ -1,4 +1,4 @@
-﻿param([Parameter(Mandatory=$true)][string]$InstallRoot)
+param([Parameter(Mandatory=$true)][string]$InstallRoot)
 $ErrorActionPreference='Stop'
 $root=(Resolve-Path $InstallRoot).Path
 $repo=Split-Path $PSScriptRoot
@@ -39,7 +39,8 @@ try {
     $test=Start-Process "$stage/Setup.exe" -ArgumentList '--self-test' -Wait -PassThru -WindowStyle Hidden
     if($test.ExitCode){throw 'Installer self-test failed'}
     Copy-Item -LiteralPath "$stage/Setup.exe" -Destination "$repo/dist/Setup.exe" -Force
-    Get-FileHash "$repo/dist/Setup.exe"
+    Copy-Item -LiteralPath "$stage/Setup-Linux.pyz" -Destination "$repo/dist/Setup-Linux.pyz" -Force
+    Get-FileHash "$repo/dist/Setup.exe","$repo/dist/Setup-Linux.pyz"
 }finally{
     Pop-Location
     if((Split-Path $stage -Parent) -eq ([IO.Path]::GetTempPath()).TrimEnd('\') -and (Split-Path $stage -Leaf) -match '^[0-9a-f-]{36}$'){

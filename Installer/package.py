@@ -32,7 +32,7 @@ for f in ('solo_history.py','solo_shop.py'):
     copy(Path('LocalServer/deploy')/f,deploy/f)
 for f in ('card_definitions/prices','game/0.9.24_sWHdAdzgBlivTN7cfpTu/config.json','game/0.9.24_sWHdAdzgBlivTN7cfpTu/news.json','game/0.9.24_sWHdAdzgBlivTN7cfpTu/news/1/GOG/news.initial.en-us','shop/platforms/GOG/products','index.html','50x.html'):
     copy(base/'deploy/static'/f,deploy/'static'/f)
-for name in ('client.sha256','import_game.py'):
+for name in ('client.sha256','import_game.py','download.py'):
     copy(Path('Installer')/name,deploy/name)
 copy(Path('Installer/play.py'),deploy/'play.py')
 copy(Path('Rivals/rewards.py'),dest/'Rivals/rewards.py')
@@ -54,3 +54,22 @@ host=deploy/'server_host_main.py'
 host.write_text(host.read_text(encoding='utf-8-sig').replace('abs(nginx_dir, "conf", "fake.', 'abs(os.environ["GWENT_CERT_DIR"], "fake.'),encoding='utf-8')
 for name in ('NOTICE.md','Apache-2.0.txt'):
     copy(Path('Installer')/name,dest/name)
+
+# Linux uses the same verified game import, mod and loader, with its own launcher.
+import tarfile
+payload=dest.parent/'payload'
+if payload.is_dir():
+    launcher=check(deps/'GwentBetaLauncher-LinuxVulkan.tar.gz','b3665782a311dba838d1d8fcfda520ad9170a0517decb39a7ab205f8f213c179')
+    with zipfile.ZipFile(dest.parent/'Setup-Linux.pyz','w',zipfile.ZIP_DEFLATED) as app:
+        for name in ('linux.py','download.py','import_game.py'):
+            app.write(Path('Installer')/name,'__main__.py' if name=='linux.py' else name)
+        with tarfile.open(launcher) as archive:
+            app.writestr('bundle/GwentBetaLauncher-Linux',archive.extractfile('GwentBetaLauncher-Linux').read())
+        for name in ('NOTICE.md','Apache-2.0.txt','client.sha256'):
+            app.write(Path('Installer')/name,'bundle/'+name)
+        app.write(base/'LICENSE','bundle/LocalServer/LICENSE')
+        for folder in (dest/'Game',payload):
+            for file in folder.rglob('*'):
+                rel=file.relative_to(folder)
+                if file.is_file() and rel.parts[0]!='LocalServer':
+                    app.write(file,'bundle/GWENT-0.9.24.3.432/'+rel.as_posix())

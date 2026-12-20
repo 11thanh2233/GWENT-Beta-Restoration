@@ -1,39 +1,59 @@
 # GWENT Beta Restoration
 
-**Play GWENT Beta 0.9.24.3.432 against local AI on Windows x64.** This unofficial fan project includes a simulated ladder of 10,000 opponents, Arena drafting and 218 encounters across Winter Hunt, War Stories and Trials.
+**Choose your installer for GWENT Beta 0.9.24.3.432.** Play against a simulated ladder of 10,000 opponents, draft an Arena deck or explore 218 fan-made encounters. This project is unofficial.
 
-[Download Setup.exe](https://github.com/11thanh2233/GWENT-Beta-Restoration/releases/download/v4.7.0-beta/Setup.exe) | [Checksum](https://github.com/11thanh2233/GWENT-Beta-Restoration/releases/download/v4.7.0-beta/SHA256SUMS.txt) | [Release notes](https://github.com/11thanh2233/GWENT-Beta-Restoration/releases/tag/v4.7.0-beta)
+| Device | Download | Requirements |
+| --- | --- | --- |
+| Windows 10 or 11 x64 | [Setup.exe](https://github.com/11thanh2233/GWENT-Beta-Restoration/releases/download/v4.8.0-beta/Setup.exe) | .NET Framework 4.8 and [Microsoft Visual C++ x64 runtime](https://aka.ms/vs/17/release/vc_redist.x64.exe) |
+| Linux x86-64, experimental | [Setup-Linux.pyz](https://github.com/11thanh2233/GWENT-Beta-Restoration/releases/download/v4.8.0-beta/Setup-Linux.pyz) | Python 3.10+ for installation, Wine and a compatible server for play |
+| macOS, ARM, mobile or consoles | No build | The client uses Windows x64 binaries |
 
-## Can I play on my device?
+[Release notes](https://github.com/11thanh2233/GWENT-Beta-Restoration/releases/tag/v4.8.0-beta) | [SHA-256 checksums](https://github.com/11thanh2233/GWENT-Beta-Restoration/releases/download/v4.8.0-beta/SHA256SUMS.txt)
 
-- **Windows 10 or 11 x64 PC** — use a writable local drive with at least 4 GB free, .NET Framework 4.8 and the [Microsoft Visual C++ x64 runtime](https://aka.ms/vs/17/release/vc_redist.x64.exe).
-- **Windows x64 handheld** — use desktop mode, File Explorer and the touch keyboard. Controller-only installation is untested.
-- **SteamOS, Linux, macOS, Windows ARM, phones and consoles** — no supported installer here. Windows compatibility layers have not been tested.
+## Before you start
 
-## Check before downloading
+**File installation and sign-in are separate.** Windows bundles the local server and its Python runtime. It needs an existing compatible local connection configuration to sign in. Linux installs the client, loader, mods and upstream launcher. You must supply a compatible server for Linux. Full gameplay on a clean machine is unverified.
 
-The public installer includes the mod, launcher, local server, MelonLoader and embedded Python. **You need your own original beta ZIP or complete game folder** for build 0.9.24.3.432. The current retail client is incompatible.
+Choose one source during installation.
 
-**Playing requires an existing compatible local connection configuration.** If you have never set up local play, you can import files and create a profile, but sign-in will not work on a fresh PC with Setup alone.
+- **Download** gets the 2.43 GB [community archive on Internet Archive](https://archive.org/details/gwent-0.9.24.3.432). Use it only if you have permission. Allow 7 GiB free. Both installers keep the ZIP in the parent folder, verify its SHA-256 and check all 917 required game files. Availability depends on the archive host.
+- **Local import** uses an original ZIP or extracted Gwent.exe with its complete folder. Allow 4 GiB free. The current retail game is incompatible.
 
-The installer is unsigned. It does not add Windows trust, change DNS or install a service during file import. The separate [upstream launcher](https://github.com/Somnia41205/Unofficial-Gwent-Beta-0.9.24.3.432-Private-Server) runs as administrator, changes DNS and uses Windows services. Its first-run setup can add a shared test certificate to Windows trust. **Do not trust a certificate with a publicly available private key.** Cancel if prompted to install it. Use an isolated test environment. Never send anyone your keys or launcher settings.
+The installers are unsigned. Compare the linked checksums with `Get-FileHash .\Setup.exe` on Windows or `sha256sum Setup-Linux.pyz` on Linux. File installation needs no administrator rights.
 
-## New installation
+**Review the [upstream launcher](https://github.com/Somnia41205/Unofficial-Gwent-Beta-0.9.24.3.432-Private-Server/releases/tag/v1.0.2a) before running it.** It can request elevated access, change DNS and network routing, and use Windows services. Its Windows setup can add a shared test certificate. Never grant system trust to a certificate whose private key is public. Cancel any such prompt. Use an isolated environment.
 
-1. Close the game, launcher and any other local game server. Download **Setup.exe** from the link above. GitHub's source ZIP is for developers.
-2. Run Setup as a normal user. Select **Browse**, choose the original ZIP or **Gwent.exe** inside the original folder, then **Continue**.
-3. Choose a short parent path such as `D:\Games`. Setup creates **GWENT Beta** inside it. Verification of 917 files may take several minutes.
-4. Enter a display name and select **Save name**. Start with a letter or digit. Use up to 16 letters, digits, spaces, periods, underscores or hyphens. The internal login remains **Solo**.
-5. If prompted, select the **Nginx\conf** folder from your existing compatible, isolated local server environment. Cancel if you do not have one. The installer only checks for the two expected filenames. It cannot establish trust.
-6. Review the launch prompt. If you proceed, press **Play** in the launcher. Keep it open during play and close it after exiting the game.
+## Windows
 
-Next time, open **GWENT Beta\GWENT Beta.exe** and choose **Save and play**. This also lets you rename the player.
+1. Close the game, launcher and other local servers. Run **Setup.exe**. On Windows handhelds use desktop mode and a touch keyboard.
+2. Select **Download game** and confirm the source, or use **Browse** to choose a ZIP or Gwent.exe and press **Continue**.
+3. Choose a writable parent folder such as `D:\Games`. Setup creates **GWENT Beta** inside it. To resume after cancellation, choose **Download game** and the same folder.
+4. Enter a display name and select **Save name**. Use 1–16 characters starting with a letter or digit. Spaces, periods, underscores and hyphens are allowed. The internal login stays **Solo**.
+5. If prompted, select the **Nginx\conf** folder of your existing compatible isolated server environment. Cancel if you do not have one. The installer only checks filenames and cannot establish trust.
+6. Review the launch prompt. If you proceed, press **Play** in the launcher. Keep it open while playing and close it after exiting the game.
 
-## Update a working installation
+Next time open **GWENT Beta\GWENT Beta.exe** and choose **Save and play**. You can also rename the player here.
 
+## Linux x86-64
+
+Save **Setup-Linux.pyz** in Downloads and run it as your regular user in a terminal.
+
+```bash
+cd ~/Downloads
+python3 Setup-Linux.pyz
+```
+
+- Enter **y** to download or **n** to enter a local ZIP or Gwent.exe path. Enter your display name. Press Ctrl+C to stop a download and rerun to resume.
+- The default destination is `~/Games/GWENT Beta`. Use `python3 Setup-Linux.pyz --help` for a different destination, name or source. Existing installations are never overwritten.
+- The installer leaves **GwentBetaLauncher-Linux** in that folder without starting it. For a configured environment, select the **GWENT-0.9.24.3.432** subfolder in your launcher. Use your compatible Solo server for the additional menus.
+- Install Wine using your distribution's package manager. The [upstream Linux launcher](https://github.com/Somnia41205/Unofficial-Gwent-Beta-0.9.24.3.432-Private-Server/blob/main/linux_launcher.py) targets Wine. SteamOS and Proton gameplay are untested.
+
+## Update a working Windows installation
 Back up **UserData** and **LocalServer\deploy\data** first. Close the game and launcher, then browse to your existing modded **Gwent.exe**. Confirm the update and save your name. This updates mod files and compatible Solo helpers in place. Keep using your existing **Play Solo.cmd** or launcher. Importing a vanilla ZIP creates a separate profile.
 
 ## Troubleshooting
+
+- **Download failed** — retry with the same parent folder to resume. If verification fails, move the named ZIP or .part file aside before retrying. You can always use local import.
 
 - **Wrong build or changed file** — use the unmodified 0.9.24.3.432 client. Retain the original folder structure.
 - **Folder already exists** — choose another parent folder or update the existing modded executable.
@@ -53,14 +73,16 @@ Use Windows x64, Python 3.11+, Pillow, .NET Framework 4.8 and a compatible devel
 
 - [Python 3.13.12 embedded x64](https://www.python.org/ftp/python/3.13.12/python-3.13.12-embed-amd64.zip) saved as **python.zip**
 - [MelonLoader.x64.zip](https://github.com/LavaGang/MelonLoader/releases/download/v0.5.7/MelonLoader.x64.zip)
+- [GwentBetaLauncher-LinuxVulkan.tar.gz](https://github.com/Somnia41205/Unofficial-Gwent-Beta-0.9.24.3.432-Private-Server/releases/download/v1.0.2a/GwentBetaLauncher-LinuxVulkan.tar.gz)
 - **websockets-15.0.1-py3-none-any.whl** from the command below
 
 ```powershell
 python -m pip install Pillow
 python -m pip download --no-deps --only-binary=:all: --platform any --python-version 313 websockets==15.0.1 -d dist/deps
+python -B Installer/test_download.py
 python -B Rivals/test_history.py
 python -B Rivals/test_shop.py
 .\Installer\Build.ps1 -InstallRoot 'D:\BetaOffline'
 ```
 
-The output is **dist/Setup.exe**. Keep game files, databases, private keys and personal settings out of Git. See [component notices](Installer/NOTICE.md). This project is unaffiliated with CD PROJEKT RED.
+Build outputs are **dist/Setup.exe** and **dist/Setup-Linux.pyz**. Keep game files, databases, private keys and personal settings out of Git. See [component notices](Installer/NOTICE.md). This project is unaffiliated with CD PROJEKT RED.

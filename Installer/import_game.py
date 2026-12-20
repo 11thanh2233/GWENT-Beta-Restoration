@@ -3,8 +3,8 @@ import hashlib
 from pathlib import Path
 import shutil,sys,zipfile
 
-def install(src,game):
-    manifest=Path(__file__).with_name('client.sha256').read_text(encoding='utf-8-sig')
+def install(src,game,manifest_path=None):
+    manifest=(manifest_path or Path(__file__).with_name('client.sha256')).read_text(encoding='utf-8-sig')
     wanted={line[66:]:line[:64] for line in manifest.splitlines()}
     if len(wanted)!=917:raise ValueError('Incomplete client manifest')
     if src.name.lower()=='gwent.exe':src=src.parent

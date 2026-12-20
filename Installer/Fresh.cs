@@ -19,7 +19,8 @@ partial class Setup {
             if(proc.ExitCode!=0)throw new Exception(error.Trim().Split('\n').LastOrDefault()??"Local setup failed");
         }
     }
-    static void Fresh(string src,string folder){
+    static void Fresh(string src,string folder,Setup ui=null){
+        if(src==null && new DriveInfo(Path.GetPathRoot(folder)).AvailableFreeSpace<7L*1024*1024*1024)throw new IOException("Free 7 GiB before downloading.");
         if(new DriveInfo(Path.GetPathRoot(folder)).AvailableFreeSpace<4L*1024*1024*1024)throw new IOException("Free at least 4 GB before installing.");
         if(Directory.Exists(folder)||File.Exists(folder))throw new IOException("Select a new location. The GWENT Beta folder already exists.");
         var stage=folder+"-"+Guid.NewGuid().ToString("N");
@@ -36,6 +37,26 @@ partial class Setup {
                     Directory.CreateDirectory(Path.GetDirectoryName(path));
                     using(var source=entry.Open())using(var file=File.Open(path,FileMode.CreateNew))source.CopyTo(file);
                 }
+            }
+            if(src==null){
+                var start=new ProcessStartInfo(Path.Combine(stage,@"Runtime\python.exe"),"-B -X utf8 LocalServer/deploy/download.py"){
+                    WorkingDirectory=stage,UseShellExecute=false,CreateNoWindow=true,RedirectStandardOutput=true,RedirectStandardError=true};
+                using(var proc=Process.Start(start)){
+                    ui.Invoke(new Action(delegate{ui.cancelFile=Path.Combine(stage,"cancel");ui.download.Text="Cancel";ui.download.Enabled=true;}));
+                    try{
+                        string line;
+                        while((line=proc.StandardOutput.ReadLine())!=null){
+                            string status=line;
+                            ui.BeginInvoke(new Action(delegate{ui.info.Text=status;}));
+                        }
+                        string error=proc.StandardError.ReadToEnd().Trim();
+                        proc.WaitForExit();
+                        if(proc.ExitCode!=0)throw new IOException(error.Split('\n').Last());
+                    }finally{
+                        ui.Invoke(new Action(delegate{ui.cancelFile=null;ui.download.Enabled=false;ui.info.Text="Verifying game files and preparing your profile...";}));
+                    }
+                }
+                src=Path.Combine(Directory.GetParent(folder).FullName,Game+".zip");
             }
             Run(stage,"import_game","\""+src+"\" "+Game);
             string g=Locate(Path.Combine(stage,Game));
@@ -60,12 +81,13 @@ partial class Setup {
         }
     }
     void BeginFresh(string src,string folder){
-        browse.Enabled=next.Enabled=input.Enabled=false;
+        download.Enabled=browse.Enabled=next.Enabled=input.Enabled=false;
         info.Text="Verifying and copying GWENT Beta. Preparing your local profile and starter decks. This may take a few minutes.";
         var worker=new BackgroundWorker();
-        worker.DoWork+=delegate{Fresh(src,folder);};
+        worker.DoWork+=delegate{Fresh(src,folder,this);};
         worker.RunWorkerCompleted+=(sender,e)=>{
-            browse.Enabled=next.Enabled=input.Enabled=true;
+            download.Text="Download game";
+            download.Enabled=browse.Enabled=next.Enabled=input.Enabled=true;
             if(e.Error!=null){
                 info.Text="Installation stopped. Your original files are unchanged.";
                 MessageBox.Show(e.Error.Message,Title);return;
@@ -76,7 +98,7 @@ partial class Setup {
     }
     void ChooseName(string g){
         game=g;
-        browse.Visible=false;
+        download.Visible=browse.Visible=false;
         info.Text="Choose your GWENT Beta display name.\nUse 1 to 16 characters, starting with a letter or number. The local account and saves stay unchanged.";
         string file=Path.Combine(g,Alias);
         input.MaxLength=16;

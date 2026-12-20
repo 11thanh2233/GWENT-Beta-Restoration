@@ -11,7 +11,7 @@ using System.Collections.Generic;
 
 [assembly: AssemblyTitle("GWENT Beta Restoration")]
 [assembly: AssemblyProduct("GWENT Beta Restoration")]
-[assembly: AssemblyVersion("4.7.0.0")]
+[assembly: AssemblyVersion("4.8.0.0")]
 
 partial class Setup : Form {
     const string Game="GWENT-0.9.24.3.432";
@@ -19,6 +19,9 @@ partial class Setup : Form {
     const string Alias="UserData/Rivals/display-name.txt";
     const string Client="0F77D0B7AC9D00445A47C2921F6E003F7F0AAAB081A47D2F2706A21C10D5B42F";
     string game;
+    bool online;
+    string cancelFile;
+    Button download=new Button{Left=165,Top=215,Width=158,Height=40,Text="Download game"};
     Label info=new Label{Left=24,Top=75,Width=490,Height=78};
     TextBox input=new TextBox{Left=24,Top=159,Width=486};
     Button next=new Button{Left=338,Top=215,Width=172,Height=40,Text="Continue"};
@@ -82,14 +85,24 @@ partial class Setup : Form {
         }
     }
     Setup(){
-        Text=Title+" 4.7 beta";
+        Text=Title+" 4.8 beta";
         StartPosition=FormStartPosition.CenterScreen;
         Font=new Font("Segoe UI",10);
         ClientSize=new Size(540,280);
         FormBorderStyle=FormBorderStyle.FixedDialog;MaximizeBox=false;
         Controls.AddRange(new Control[]{new Label{Text=Title,Left=22,Top=22,Width=500,Height=43,Font=new Font("Segoe UI",18,FontStyle.Bold)},info,input,browse,next});
         AcceptButton=next;
-        info.Text="Select a vanilla beta ZIP or Gwent.exe for build 0.9.24.3.432. A new installation requires 4 GB free and an existing trusted local connection bridge to play.";
+        Controls.Add(download);
+        info.Text="Browse for an original ZIP or Gwent.exe, or download build 0.9.24.3.432 from archive.org (2.43 GB). Playing requires a compatible connection setup.";
+        download.Click+=delegate{
+            if(cancelFile!=null){
+                try{File.WriteAllText(cancelFile,"");download.Enabled=false;info.Text="Stopping download...";}
+                catch(IOException e){MessageBox.Show(e.Message,Title);}
+                return;
+            }
+            online=true;
+            try{next.PerformClick();}finally{online=false;}
+        };
         FormClosing+=(sender,e)=>{if(!next.Enabled)e.Cancel=true;};
         browse.Click+=delegate{
             using(var dlg=new OpenFileDialog{Filter="GWENT Beta|*.zip;Gwent.exe"}){
@@ -98,7 +111,7 @@ partial class Setup : Form {
         };
         if(new FileInfo(Application.ExecutablePath).Length>2147483648L){
             input.Text=Application.ExecutablePath;
-            input.Visible=browse.Visible=false;
+            input.Visible=browse.Visible=download.Visible=false;
             info.Text="GWENT Beta 0.9.24.3.432 is included. Choose a destination with 4 GB free. Play requires a configured local connection bridge.";
         }
         next.Click+=delegate{
@@ -106,16 +119,16 @@ partial class Setup : Form {
                 if(game==null){
                     if(Process.GetProcessesByName("Gwent").Length+Process.GetProcessesByName("GwentBetaLauncher").Length>0)
                         throw new Exception("Close GWENT and its launcher first.");
-                    string src=Path.GetFullPath(input.Text.Trim().Trim('"'));
-                    if(!File.Exists(src))throw new Exception("Choose a vanilla ZIP or Gwent.exe.");
-                    if(Path.GetFileName(src).Equals("Gwent.exe",StringComparison.OrdinalIgnoreCase) &&
+                    string src=online?null:Path.GetFullPath(input.Text.Trim().Trim('"'));
+                    if(!online && !File.Exists(src))throw new Exception("Choose a vanilla ZIP or Gwent.exe.");
+                    if(!online && Path.GetFileName(src).Equals("Gwent.exe",StringComparison.OrdinalIgnoreCase) &&
                        File.Exists(Path.Combine(Path.GetDirectoryName(src),"Mods/GwentBetaRestorationMod.dll"))){
                         var g=Locate(src);
                         if(MessageBox.Show("Update the mod in your existing installation? Your saves will be kept.",Title,MessageBoxButtons.OKCancel)!=DialogResult.OK)return;
                         Extract(g);ChooseName(g);return;
                     }
-                    if(MessageBox.Show(Help+"\n\nContinue with file installation?",Title,MessageBoxButtons.YesNo)!=DialogResult.Yes)return;
-                    using(var pick=new FolderBrowserDialog{Description="Choose the parent folder for a new GWENT Beta folder. Use a short path with at least 4 GB free."}){
+                    if(MessageBox.Show(Help+(online?"\n\nDownload the original ZIP from https://archive.org/details/gwent-0.9.24.3.432 and keep it in the chosen folder? Allow 7 GiB free. Continue only if you have the right to use this copy.":"\n\nContinue with file installation?"),Title,MessageBoxButtons.YesNo)!=DialogResult.Yes)return;
+                    using(var pick=new FolderBrowserDialog{Description="Choose a parent folder for GWENT Beta. Allow 7 GiB for download or 4 GiB for import."}){
                         if(pick.ShowDialog()!=DialogResult.OK)return;
                         BeginFresh(src,Path.Combine(pick.SelectedPath,"GWENT Beta"));
                     }
