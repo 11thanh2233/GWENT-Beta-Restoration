@@ -1,10 +1,11 @@
-## GWENT Beta Restoration 4.6.0 beta
+**Windows x64 beta for GWENT Beta 0.9.24.3.432.** [Read the installation guide](https://github.com/11thanh2233/GWENT-Beta-Restoration/blob/v4.7.0-beta/README.md) before running Setup.exe.
 
-Download **Setup.exe** below. This is a Windows mod installer for an existing GWENT Beta 0.9.24.3.432 installation. **The game, base launcher and server are required separately.** Read the [installation guide](https://github.com/11thanh2233/GWENT-Beta-Restoration#before-installing) before running Setup.
+- Import your own original beta ZIP or select Gwent.exe. Setup verifies 917 files and prepares a separate local Solo profile with five starter decks.
+- Includes the upstream launcher, local server, embedded Python, MelonLoader and restoration mod. Choose a display name after installation.
+- Existing players can select their modded Gwent.exe for an in-place mod update. Back up saves first.
 
-- Installs the mod, 10,000 AI profiles, Arena pool, 218 campaign encounters and Elite cosmetics.
-- Offers display name selection after installation. Keep Solo as the local account.
-- Backs up overwritten mod files. Existing saves and selected opponent settings are preserved.
-- Supports starting an existing Play Solo.cmd after setup.
+**Limitations** — The public download excludes the game client. Play requires an already configured local connection. A clean PC cannot sign in with this installer alone. Full gameplay on a new machine remains unverified.
 
-The executable is unsigned. Automated assembly and installer tests passed. A clean Windows installation and complete campaign playthrough are unverified.
+Setup is unsigned. Compare the result of `Get-FileHash .\Setup.exe` with SHA256SUMS.txt. The separate upstream launcher requests elevation, uses services and changes DNS. Its first-run setup can add a shared test certificate. Do not grant system trust to a certificate whose private key is public. Use an isolated environment.
+
+[Third-party notices](https://github.com/11thanh2233/GWENT-Beta-Restoration/blob/v4.7.0-beta/Installer/NOTICE.md)

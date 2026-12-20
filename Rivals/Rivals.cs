@@ -12,7 +12,7 @@ using GwentGameplay.AI;
 using GwentVisuals;
 using GwentCore;
 
-[assembly: MelonInfo(typeof(Rivals), "GWENT Beta Restoration", "4.6.0", "GWENT Beta Restoration contributors")]
+[assembly: MelonInfo(typeof(Rivals), "GWENT Beta Restoration", "4.7.0", "GWENT Beta Restoration contributors")]
 [assembly: MelonGame("CDProjektRED", "Gwent")]
 
 public sealed partial class Rivals : MelonMod

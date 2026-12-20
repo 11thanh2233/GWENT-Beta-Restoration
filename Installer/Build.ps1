@@ -1,4 +1,4 @@
-param([Parameter(Mandatory=$true)][string]$InstallRoot)
+﻿param([Parameter(Mandatory=$true)][string]$InstallRoot)
 $ErrorActionPreference='Stop'
 $root=(Resolve-Path $InstallRoot).Path
 $repo=Split-Path $PSScriptRoot
@@ -30,8 +30,11 @@ try {
     Copy-Item -LiteralPath Rivals/PracticeRivals.dll -Destination "$payload/Mods"
     Add-Type -AssemblyName System.IO.Compression.FileSystem
     [IO.Compression.ZipFile]::CreateFromDirectory($payload,"$stage/payload.zip")
+    python -B Installer/package.py $root "$stage/runtime"
+    if($LASTEXITCODE){throw 'Dependency packaging failed'}
+    [IO.Compression.ZipFile]::CreateFromDirectory("$stage/runtime","$stage/runtime.zip")
     $compiler="$env:windir/Microsoft.NET/Framework64/v4.0.30319/csc.exe"
-    & $compiler /nologo /target:winexe /r:System.IO.Compression.dll /r:System.Windows.Forms.dll /r:System.Drawing.dll "/resource:$stage/payload.zip,payload" "/out:$stage/Setup.exe" .\Installer\Setup.cs
+    & $compiler /nologo /target:winexe /r:System.IO.Compression.dll /r:System.Windows.Forms.dll /r:System.Drawing.dll "/resource:$stage/payload.zip,payload" "/resource:$stage/runtime.zip,runtime" "/out:$stage/Setup.exe" .\Installer\Setup.cs .\Installer\Fresh.cs
     if($LASTEXITCODE){throw 'Setup build failed'}
     $test=Start-Process "$stage/Setup.exe" -ArgumentList '--self-test' -Wait -PassThru -WindowStyle Hidden
     if($test.ExitCode){throw 'Installer self-test failed'}

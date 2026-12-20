@@ -17,3 +17,8 @@
 !/Installer/*.cs
 !/Installer/*.ps1
 !/RELEASE.md
+
+!/Installer/*.py
+!/Installer/client.sha256
+!/Installer/NOTICE.md
+!/Installer/Apache-2.0.txt

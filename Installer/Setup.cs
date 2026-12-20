@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Diagnostics;
 using System.Drawing;
 using System.IO;
@@ -11,9 +11,9 @@ using System.Collections.Generic;
 
 [assembly: AssemblyTitle("GWENT Beta Restoration")]
 [assembly: AssemblyProduct("GWENT Beta Restoration")]
-[assembly: AssemblyVersion("4.6.0.0")]
+[assembly: AssemblyVersion("4.7.0.0")]
 
-class Setup : Form {
+partial class Setup : Form {
     const string Game="GWENT-0.9.24.3.432";
     const string Title="GWENT Beta Restoration";
     const string Alias="UserData/Rivals/display-name.txt";
@@ -21,7 +21,7 @@ class Setup : Form {
     string game;
     Label info=new Label{Left=24,Top=75,Width=490,Height=78};
     TextBox input=new TextBox{Left=24,Top=159,Width=486};
-    Button next=new Button{Left=338,Top=215,Width=172,Height=40,Text="Install mod"};
+    Button next=new Button{Left=338,Top=215,Width=172,Height=40,Text="Continue"};
     Button browse=new Button{Left=24,Top=215,Width=130,Height=40,Text="Browse..."};
     static string Hash(string file){
         using(var sha=SHA256.Create())using(var stream=File.OpenRead(file))
@@ -82,39 +82,52 @@ class Setup : Form {
         }
     }
     Setup(){
-        Text=Title+" 4.6 beta";
+        Text=Title+" 4.7 beta";
         StartPosition=FormStartPosition.CenterScreen;
         Font=new Font("Segoe UI",10);
         ClientSize=new Size(540,280);
         FormBorderStyle=FormBorderStyle.FixedDialog;MaximizeBox=false;
         Controls.AddRange(new Control[]{new Label{Text=Title,Left=22,Top=22,Width=500,Height=43,Font=new Font("Segoe UI",18,FontStyle.Bold)},info,input,browse,next});
         AcceptButton=next;
-        info.Text="Select Gwent.exe. Setup updates the mod and existing Solo helpers.\nRequires build 0.9.24.3.432 and the restoration base. Close the game and launcher first. Existing mod files will be backed up.";
+        info.Text="Select a vanilla beta ZIP or Gwent.exe for build 0.9.24.3.432. A new installation requires 4 GB free and an existing trusted local connection bridge to play.";
+        FormClosing+=(sender,e)=>{if(!next.Enabled)e.Cancel=true;};
         browse.Click+=delegate{
-            using(var dlg=new OpenFileDialog{Filter="GWENT Beta|Gwent.exe"}){
-                if(dlg.ShowDialog()==DialogResult.OK)input.Text=Path.GetDirectoryName(dlg.FileName);
+            using(var dlg=new OpenFileDialog{Filter="GWENT Beta|*.zip;Gwent.exe"}){
+                if(dlg.ShowDialog()==DialogResult.OK)input.Text=dlg.FileName;
             }
         };
+        if(new FileInfo(Application.ExecutablePath).Length>2147483648L){
+            input.Text=Application.ExecutablePath;
+            input.Visible=browse.Visible=false;
+            info.Text="GWENT Beta 0.9.24.3.432 is included. Choose a destination with 4 GB free. Play requires a configured local connection bridge.";
+        }
         next.Click+=delegate{
             try{
                 if(game==null){
                     if(Process.GetProcessesByName("Gwent").Length+Process.GetProcessesByName("GwentBetaLauncher").Length>0)
                         throw new Exception("Close GWENT and its launcher first.");
-                    var g=Locate(input.Text);
-                    Extract(g);
-                    game=g;
-                    browse.Visible=false;
-                    info.Text="Installed. Choose your GWENT Beta display name.\nUse 1 to 16 characters, starting with a letter or number. The local account and saves stay unchanged.";
-                    string file=Path.Combine(g,Alias);
-                    input.MaxLength=16;
-                    input.Text=File.Exists(file)?File.ReadAllText(file):"Solo";
-                    input.Focus();input.SelectAll();next.Text="Save name";
+                    string src=Path.GetFullPath(input.Text.Trim().Trim('"'));
+                    if(!File.Exists(src))throw new Exception("Choose a vanilla ZIP or Gwent.exe.");
+                    if(Path.GetFileName(src).Equals("Gwent.exe",StringComparison.OrdinalIgnoreCase) &&
+                       File.Exists(Path.Combine(Path.GetDirectoryName(src),"Mods/GwentBetaRestorationMod.dll"))){
+                        var g=Locate(src);
+                        if(MessageBox.Show("Update the mod in your existing installation? Your saves will be kept.",Title,MessageBoxButtons.OKCancel)!=DialogResult.OK)return;
+                        Extract(g);ChooseName(g);return;
+                    }
+                    if(MessageBox.Show(Help+"\n\nContinue with file installation?",Title,MessageBoxButtons.YesNo)!=DialogResult.Yes)return;
+                    using(var pick=new FolderBrowserDialog{Description="Choose the parent folder for a new GWENT Beta folder. Use a short path with at least 4 GB free."}){
+                        if(pick.ShowDialog()!=DialogResult.OK)return;
+                        BeginFresh(src,Path.Combine(pick.SelectedPath,"GWENT Beta"));
+                    }
                 }else{
                     string name=input.Text.Trim();
                     if(!Valid(name))throw new Exception("Use letters, numbers, spaces, underscores, periods or hyphens.");
                     File.WriteAllText(Path.Combine(game,Alias),name);
                     string play=Path.Combine(Directory.GetParent(game).FullName,"Play Solo.cmd");
-                    if(File.Exists(play)){
+                    string root=Directory.GetParent(game).FullName;
+                    if(File.Exists(Path.Combine(root,"GWENT Beta.exe")) && File.Exists(Path.Combine(root,"Runtime/python.exe"))){
+                        Hide();Play(root);
+                    }else if(File.Exists(play)){
                         if(MessageBox.Show("Start GWENT Beta through your existing Play Solo launcher? It may request administrator access and change network settings.",Title,MessageBoxButtons.YesNo)==DialogResult.Yes)
                             Process.Start(new ProcessStartInfo(play){WorkingDirectory=Path.GetDirectoryName(play),UseShellExecute=true});
                     }else MessageBox.Show("Name saved. Start your compatible local Solo server and launcher for the full menus.",Title);
@@ -145,6 +158,17 @@ class Setup : Form {
             }catch{return 2;}
             finally{if(Directory.Exists(sandbox))Directory.Delete(sandbox,true);}
         }
-        Application.EnableVisualStyles();Application.Run(new Setup());return 0;
+        Application.EnableVisualStyles();
+        string root=AppDomain.CurrentDomain.BaseDirectory;
+        if(args.Length==3 && args[0]=="--test-import"){
+            try{Fresh(Path.GetFullPath(args[1]),Path.GetFullPath(args[2]));return 0;}
+            catch(Exception e){File.WriteAllText(args[2]+".error.txt",e.ToString());return 5;}
+        }
+        var form=new Setup();
+        if(Path.GetFileName(Application.ExecutablePath).Equals("GWENT Beta.exe",StringComparison.OrdinalIgnoreCase) &&
+            File.Exists(Path.Combine(root,Game,"Gwent.exe"))){
+            form.ChooseName(Path.Combine(root,Game));form.next.Text="Save and play";
+        }
+        Application.Run(form);return 0;
     }
 }
